@@ -66,62 +66,18 @@ export const aboutConfig: AboutConfig = {
     "I use modern technologies and AI-powered tools to build user-friendly solutions that solve real problems. My goal is to keep learning, grow as a developer, and create meaningful products that make a difference.",
   ],
   portrait: {
-    src: "/images/hero-profile.png",
-    alt: "Abel Palero - Full-Stack Developer",
+    src: "/images/about-workspace.jpg",
+    alt: "Modern developer workspace with ambient violet lighting",
     fallbackInitials: "AP",
   },
-  imageSrc: "/images/hero-profile.png",
-  imageAlt: "Abel Palero - Full-Stack Developer",
-  highlights: [
-    {
-      id: "problem-solver",
-      title: "Practical Problem Solver",
-      description: "Turning manual workflows into simple, dependable digital tools.",
-      subtitle: "Turning manual workflows into simple, dependable digital tools.",
-      icon: "Wrench",
-    },
-    {
-      id: "full-stack",
-      title: "Full-Stack Foundations",
-      description: "Specialized in responsive React interfaces and resilient full-stack APIs.",
-      subtitle: "Specialized in responsive React interfaces and resilient full-stack APIs.",
-      icon: "Code2",
-    },
-    {
-      id: "product-ownership",
-      title: "Product Ownership",
-      description: "Driven to shepherd features end-to-end from concept to production.",
-      subtitle: "Driven to shepherd features end-to-end from concept to production.",
-      icon: "Rocket",
-    },
-  ],
+  imageSrc: "/images/about-workspace.jpg",
+  imageAlt: "Modern developer workspace with ambient violet lighting",
+  highlights: [],
   leadParagraph:
     "I am a full-stack developer who likes turning messy manual work into simple, dependable tools.",
   bodyParagraph:
     "I started by building apps for small local businesses, and I now focus on React front ends and resilient full-stack APIs. My next goal is to join a product team where I can take features from idea to production.",
-  pillars: [
-    {
-      id: "problem-solver",
-      title: "Practical Problem Solver",
-      description: "Turning manual workflows into simple, dependable digital tools.",
-      subtitle: "Turning manual workflows into simple, dependable digital tools.",
-      icon: "Wrench",
-    },
-    {
-      id: "full-stack",
-      title: "Full-Stack Foundations",
-      description: "Specialized in responsive React interfaces and resilient full-stack APIs.",
-      subtitle: "Specialized in responsive React interfaces and resilient full-stack APIs.",
-      icon: "Code2",
-    },
-    {
-      id: "product-ownership",
-      title: "Product Ownership",
-      description: "Driven to shepherd features end-to-end from concept to production.",
-      subtitle: "Driven to shepherd features end-to-end from concept to production.",
-      icon: "Rocket",
-    },
-  ],
+  pillars: [],
 }
 
 /** Backward-compatibility alias per UI/UX design spec */

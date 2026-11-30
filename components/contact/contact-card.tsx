@@ -1,8 +1,6 @@
 import * as React from "react"
 import { ArrowUpRight, Mail } from "lucide-react"
-import { AvailabilityBadge } from "./availability-badge"
-import { DirectEmailCTA } from "./direct-email-cta"
-import { CopyEmailPill } from "./copy-email-pill"
+import { ContactPortrait } from "./contact-portrait"
 import { SocialConnectCard } from "./social-connect-card"
 import {
   contactConfig as defaultContactConfig,
@@ -19,11 +17,9 @@ export function ContactCard({
   const {
     cardHeading = "Let's build something remarkable together.",
     cardDescription = "I'm always open to discussing new engineering challenges, modern web applications, or joining forward-thinking engineering teams.",
-    focusStatement = "FOCUS. PLAN. BUILD. SHIP.",
-    responseNote = "Direct response within 24 hours for product engineering roles and select web builds.",
-    email = "abelochavillo.palero@gmail.com",
+    email = "aopalero@gmail.com",
     emailSubject = "Hello Abel - Project Inquiry",
-    availability,
+    portrait,
     socials,
   } = config ?? defaultContactConfig
 
@@ -100,36 +96,13 @@ export function ContactCard({
           </div>
         </div>
 
-        {/* Right Column: Single Dark Focal Action Panel (5 Cols on lg+) */}
-        <div className="lg:col-span-5">
-          <div className="w-full bg-[var(--contact-panel-bg)] border border-white/10 rounded-2xl p-6 sm:p-8">
-            {availability?.status && (
-              <AvailabilityBadge
-                status={availability.status}
-                label={availability.label}
-              />
-            )}
-
-            <p
-              className={cn(
-                "font-display text-2xl sm:text-3xl leading-[1.05] tracking-[0.01em] uppercase text-white",
-                availability?.status ? "mt-6" : ""
-              )}
-            >
-              {focusStatement}
-            </p>
-
-            <p className="mt-2.5 font-mono text-xs sm:text-sm leading-relaxed text-white/70">
-              {responseNote}
-            </p>
-
-            <div className="border-t border-white/[0.08] my-6" aria-hidden="true" />
-
-            <div className="flex flex-col gap-3">
-              <DirectEmailCTA email={email} subject={emailSubject} />
-              <CopyEmailPill email={email} />
-            </div>
-          </div>
+        {/* Right Column: Circular Portrait (5 Cols on lg+) */}
+        <div className="lg:col-span-5 flex items-center justify-center">
+          <ContactPortrait
+            src={portrait?.src ?? "/images/about-portrait.jpg"}
+            alt={portrait?.alt ?? "Abel Palero - Full-Stack Developer"}
+            fallbackInitials={portrait?.fallbackInitials ?? "AP"}
+          />
         </div>
       </div>
     </div>

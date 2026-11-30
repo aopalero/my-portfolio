@@ -42,20 +42,9 @@ export function ContactSkeleton({
           </div>
         </div>
 
-        {/* Right Column Focal Panel Skeleton (5 Cols) */}
-        <div className="lg:col-span-5">
-          <div className="w-full rounded-2xl bg-[var(--contact-panel-bg)] border border-white/10 p-6 sm:p-8">
-            <div className="h-8 w-56 max-w-full rounded bg-white/[0.08] motion-safe:animate-pulse" />
-            <div className="mt-3 space-y-2">
-              <div className="h-3.5 w-full rounded bg-white/[0.06] motion-safe:animate-pulse" />
-              <div className="h-3.5 w-3/4 rounded bg-white/[0.06] motion-safe:animate-pulse" />
-            </div>
-            <div className="h-px w-full bg-white/[0.08] my-6" />
-            <div className="flex flex-col gap-3">
-              <div className="h-12 w-full rounded-full bg-white/[0.07] motion-safe:animate-pulse" />
-              <div className="h-12 w-full rounded-full bg-white/[0.07] motion-safe:animate-pulse" />
-            </div>
-          </div>
+        {/* Right Column Circular Portrait Skeleton (5 Cols) */}
+        <div className="lg:col-span-5 flex items-center justify-center">
+          <div className="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[340px] lg:h-[340px] xl:w-[380px] xl:h-[380px] rounded-full aspect-square bg-[var(--contact-panel-bg)] border border-white/10 motion-safe:animate-pulse" />
         </div>
       </div>
       <span className="sr-only">Loading contact section...</span>

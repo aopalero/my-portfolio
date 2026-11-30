@@ -9,6 +9,7 @@ export interface AboutPortraitProps {
   alt?: string
   fallbackInitials?: string
   className?: string
+  imageClassName?: string
   preload?: boolean
 }
 
@@ -17,6 +18,7 @@ export function AboutPortrait({
   alt = "Abel Palero - Full-Stack Developer",
   fallbackInitials = "AP",
   className,
+  imageClassName,
   preload = false,
 }: AboutPortraitProps) {
   const [failedSrc, setFailedSrc] = React.useState<string | null>(null)
@@ -25,7 +27,7 @@ export function AboutPortrait({
   return (
     <div
       className={cn(
-        "relative w-full aspect-[4/5] min-h-[340px] sm:min-h-[420px] bg-[var(--about-frame-bg)] border border-white/10 rounded-2xl overflow-hidden",
+        "relative w-full aspect-[4/5] min-h-[300px] sm:min-h-[360px] lg:aspect-auto lg:min-h-0 lg:h-full bg-[var(--about-frame-bg)] border border-white/10 rounded-2xl overflow-hidden",
         className
       )}
     >
@@ -35,7 +37,7 @@ export function AboutPortrait({
           alt={alt}
           fill
           sizes="(max-width: 1024px) 100vw, 40vw"
-          className="object-cover object-top"
+          className={cn("object-cover object-center", imageClassName)}
           onError={() => setFailedSrc(src)}
           preload={preload}
         />

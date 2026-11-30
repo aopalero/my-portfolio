@@ -7,6 +7,12 @@ export interface SocialLinkItem {
   ariaLabel: string
 }
 
+export interface ContactPortraitConfig {
+  src: string
+  alt: string
+  fallbackInitials?: string
+}
+
 export interface ContactConfig {
   sectionNumber?: string
   sectionTitle: string
@@ -14,6 +20,7 @@ export interface ContactConfig {
   sectionSubtitle?: string
   cardHeading: string
   cardDescription: string
+  portrait?: ContactPortraitConfig
   focusStatement?: string
   responseNote?: string
   email: string
@@ -81,6 +88,11 @@ export const contactConfig: ContactConfig = {
   cardHeading: "Let's build something remarkable together.",
   cardDescription:
     "I'm always open to discussing new engineering challenges, modern web applications, or joining forward-thinking engineering teams.",
+  portrait: {
+    src: "/images/about-portrait.jpg",
+    alt: "Abel Palero - Full-Stack Developer",
+    fallbackInitials: "AP",
+  },
   focusStatement: "FOCUS. PLAN. BUILD. SHIP.",
   responseNote:
     "Direct response within 24 hours for product engineering roles and select web builds.",
