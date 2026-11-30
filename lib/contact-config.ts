@@ -81,7 +81,7 @@ export interface ContactFooterProps {
 }
 
 export const contactConfig: ContactConfig = {
-  sectionNumber: "06",
+  sectionNumber: "05",
   sectionTitle: "Let's Connect",
   sectionSubtitle:
     "Have a project in mind, an opportunity, or a question? Reach out directly via email or connect across my professional networks.",
