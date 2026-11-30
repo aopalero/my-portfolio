@@ -32,10 +32,10 @@ export const testimonialsConfig: TestimonialsConfig = {
       id: "roseanne-dela-cruz",
       quote:
         "Working with Sir Abel was an amazing experience. His intuitive web applications made tracking classes, attendance, and student performance effortless for our teaching staff.",
-      name: "Roseanne Dela Cruz",
+      name: "Rose Anne Dela Cruz",
       role: "Teacher",
       rating: 5,
-      avatarSrc: "/images/testimonials/roseanne-dela-cruz.jpg",
+      avatarSrc: "/images/testimonials/roseanne-dela-cruz-v2.jpg",
     },
     {
       id: "michelle-del-rosario",
