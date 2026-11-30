@@ -66,12 +66,12 @@ export const aboutConfig: AboutConfig = {
     "I use modern technologies and AI-powered tools to build user-friendly solutions that solve real problems. My goal is to keep learning, grow as a developer, and create meaningful products that make a difference.",
   ],
   portrait: {
-    src: "/images/about-workspace.jpg",
-    alt: "Modern developer workspace with ambient violet lighting",
+    src: "/images/about-portrait.jpg",
+    alt: "Abel Palero - Full-Stack Developer",
     fallbackInitials: "AP",
   },
-  imageSrc: "/images/about-workspace.jpg",
-  imageAlt: "Modern developer workspace with ambient violet lighting",
+  imageSrc: "/images/about-portrait.jpg",
+  imageAlt: "Abel Palero - Full-Stack Developer",
   highlights: [],
   leadParagraph:
     "I am a full-stack developer who likes turning messy manual work into simple, dependable tools.",

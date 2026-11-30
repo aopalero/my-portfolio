@@ -14,8 +14,8 @@ export interface ContactPortraitProps {
 }
 
 export function ContactPortrait({
-  src = "/images/about-portrait.jpg",
-  alt = "Abel Palero - Full-Stack Developer",
+  src = "/images/about-workspace.jpg",
+  alt = "Modern developer workspace with ambient violet lighting",
   fallbackInitials = "AP",
   className,
   imageClassName,
@@ -27,7 +27,7 @@ export function ContactPortrait({
   return (
     <div
       className={cn(
-        "relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[340px] lg:h-[340px] xl:w-[380px] xl:h-[380px] mx-auto rounded-full aspect-square bg-[var(--contact-panel-bg,#111116)] border border-white/15 overflow-hidden shadow-2xl",
+        "relative w-full aspect-[4/5] min-h-[300px] sm:min-h-[360px] lg:aspect-auto lg:min-h-0 lg:h-full bg-[var(--contact-panel-bg,#111116)] border border-white/10 rounded-2xl overflow-hidden",
         className
       )}
     >
@@ -36,19 +36,19 @@ export function ContactPortrait({
           src={src}
           alt={alt}
           fill
-          sizes="(max-width: 640px) 256px, (max-width: 1024px) 320px, 380px"
-          className={cn("object-cover object-top", imageClassName)}
+          sizes="(max-width: 1024px) 100vw, 40vw"
+          className={cn("object-cover object-center", imageClassName)}
           onError={() => setFailedSrc(src)}
           preload={preload}
         />
       ) : (
         <div
-          className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[var(--contact-panel-bg,#111116)] rounded-full"
+          className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[var(--contact-panel-bg,#111116)]"
           role="img"
           aria-label={alt || "Abel Palero monogram"}
         >
-          <div className="size-16 rounded-full bg-[#141418] border border-white/15 flex items-center justify-center mb-2">
-            <span className="font-display text-2xl tracking-wider text-[#A78BFA]">
+          <div className="size-20 rounded-2xl bg-[#141418] border border-white/15 flex items-center justify-center mb-4">
+            <span className="font-display text-3xl tracking-wider text-[#A78BFA]">
               {fallbackInitials}
             </span>
           </div>

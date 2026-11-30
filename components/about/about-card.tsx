@@ -37,7 +37,7 @@ export function AboutCard({
 
   return (
     <div className={cn("w-full", className)}>
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Left Column: Narrative & Highlights (7 Cols on lg+) */}
         <div className="lg:col-span-7 flex flex-col items-start text-left">
           {sectionTitle && (
@@ -87,16 +87,13 @@ export function AboutCard({
           )}
         </div>
 
-        {/* Right Column: Editorial Portrait Frame (5 Cols on lg+) */}
-        <div className="lg:col-span-5 min-h-0 flex flex-col">
-          <div className="relative w-full h-full flex-1 min-h-[300px] lg:min-h-0 max-w-md mx-auto lg:max-w-none">
-            <AboutPortrait
-              src={resolvedPortraitSrc}
-              alt={resolvedPortraitAlt}
-              fallbackInitials={resolvedFallbackInitials}
-              className="w-full h-full"
-            />
-          </div>
+        {/* Right Column: Circular Portrait (5 Cols on lg+) */}
+        <div className="lg:col-span-5 flex items-center justify-center">
+          <AboutPortrait
+            src={resolvedPortraitSrc}
+            alt={resolvedPortraitAlt}
+            fallbackInitials={resolvedFallbackInitials}
+          />
         </div>
       </div>
     </div>

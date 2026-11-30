@@ -89,8 +89,8 @@ export const contactConfig: ContactConfig = {
   cardDescription:
     "I'm always open to discussing new engineering challenges, modern web applications, or joining forward-thinking engineering teams.",
   portrait: {
-    src: "/images/about-portrait.jpg",
-    alt: "Abel Palero - Full-Stack Developer",
+    src: "/images/about-workspace.jpg",
+    alt: "Modern developer workspace with ambient violet lighting",
     fallbackInitials: "AP",
   },
   focusStatement: "FOCUS. PLAN. BUILD. SHIP.",

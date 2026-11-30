@@ -17,7 +17,7 @@ export function ContactSkeleton({
       aria-busy="true"
       aria-label="Loading contact section"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
         {/* Left Column Skeleton (7 Cols) */}
         <div className="lg:col-span-7 flex flex-col items-start">
           <div className="h-6 w-12 rounded-full bg-white/[0.06] motion-safe:animate-pulse mb-4" />
@@ -42,9 +42,9 @@ export function ContactSkeleton({
           </div>
         </div>
 
-        {/* Right Column Circular Portrait Skeleton (5 Cols) */}
-        <div className="lg:col-span-5 flex items-center justify-center">
-          <div className="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[340px] lg:h-[340px] xl:w-[380px] xl:h-[380px] rounded-full aspect-square bg-[var(--contact-panel-bg)] border border-white/10 motion-safe:animate-pulse" />
+        {/* Right Column Workspace Image Skeleton (5 Cols) */}
+        <div className="lg:col-span-5 min-h-0 flex flex-col">
+          <div className="aspect-[4/5] lg:aspect-auto lg:h-full min-h-[300px] sm:min-h-[360px] lg:min-h-0 w-full flex-1 max-w-md mx-auto lg:max-w-none rounded-2xl bg-[var(--contact-panel-bg)] border border-white/10 motion-safe:animate-pulse" />
         </div>
       </div>
       <span className="sr-only">Loading contact section...</span>

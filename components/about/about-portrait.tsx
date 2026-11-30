@@ -14,7 +14,7 @@ export interface AboutPortraitProps {
 }
 
 export function AboutPortrait({
-  src = "/images/hero-profile.png",
+  src = "/images/about-portrait.jpg",
   alt = "Abel Palero - Full-Stack Developer",
   fallbackInitials = "AP",
   className,
@@ -27,7 +27,7 @@ export function AboutPortrait({
   return (
     <div
       className={cn(
-        "relative w-full aspect-[4/5] min-h-[300px] sm:min-h-[360px] lg:aspect-auto lg:min-h-0 lg:h-full bg-[var(--about-frame-bg)] border border-white/10 rounded-2xl overflow-hidden",
+        "relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[340px] lg:h-[340px] xl:w-[380px] xl:h-[380px] mx-auto rounded-full aspect-square bg-black border border-white/15 overflow-hidden shadow-2xl",
         className
       )}
     >
@@ -36,19 +36,22 @@ export function AboutPortrait({
           src={src}
           alt={alt}
           fill
-          sizes="(max-width: 1024px) 100vw, 40vw"
-          className={cn("object-cover object-center", imageClassName)}
+          sizes="(max-width: 640px) 256px, (max-width: 1024px) 320px, 380px"
+          className={cn(
+            "object-contain object-bottom scale-[1.04] origin-bottom translate-x-[3.5%] translate-y-[4%]",
+            imageClassName
+          )}
           onError={() => setFailedSrc(src)}
           preload={preload}
         />
       ) : (
         <div
-          className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[var(--about-frame-bg)]"
+          className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[var(--about-frame-bg)] rounded-full"
           role="img"
           aria-label={alt || "Abel Palero monogram"}
         >
-          <div className="size-20 rounded-2xl bg-[#141418] border border-white/15 flex items-center justify-center mb-4">
-            <span className="font-display text-3xl tracking-wider text-[var(--about-accent-violet)]">
+          <div className="size-16 rounded-full bg-[#141418] border border-white/15 flex items-center justify-center mb-2">
+            <span className="font-display text-2xl tracking-wider text-[var(--about-accent-violet)]">
               {fallbackInitials}
             </span>
           </div>
