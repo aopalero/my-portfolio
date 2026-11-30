@@ -1,6 +1,6 @@
 import * as React from "react"
 import Link from "next/link"
-import { ArrowDown, ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import {
   profileConfig,
   type HeroDisplayConfig,
@@ -128,13 +128,13 @@ export function HeroSection({
             </div>
           )}
 
-          <a
-            href="#projects"
+          <Link
+            href="/projects"
             className="inline-flex items-center gap-1.5 sm:gap-2 shrink-0 rounded-full border border-[#A78BFA]/40 bg-[#7C5CFA]/15 px-3.5 py-2 sm:px-4 sm:py-2 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.12em] text-white cursor-pointer motion-safe:transition-colors motion-safe:duration-150 hover:bg-[#7C5CFA] hover:border-[#7C5CFA] active:bg-[#6D4CE8] active:border-[#6D4CE8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#020104]"
           >
-            <span>MY PROJECTS</span>
-            <ArrowDown className="size-3.5 shrink-0" aria-hidden="true" />
-          </a>
+            <span>VIEW PROJECTS</span>
+            <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+          </Link>
         </div>
 
         {/* Zone D — Right-Side Bottom-Anchored Cutout Portrait */}

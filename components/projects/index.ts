@@ -24,6 +24,11 @@ export {
 } from "./tech-pill"
 
 export {
+  ProjectsPageView,
+  type ProjectsPageViewProps,
+} from "./projects-page-view"
+
+export {
   featuredProjects,
   type Project,
   type FeaturedProject,
