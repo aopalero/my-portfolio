@@ -1,6 +1,6 @@
 import * as React from "react"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowDown, ArrowUpRight } from "lucide-react"
 import {
   profileConfig,
   type HeroDisplayConfig,
@@ -91,41 +91,51 @@ export function HeroSection({
           )}
         </div>
 
-        {/* Zone C — Bottom-Left Attribution Metadata (White Monospace) */}
-        {contactLines.length > 0 && (
-          <div className="relative z-20 flex flex-col items-start gap-0.5 font-mono text-[11px] sm:text-xs lg:text-[13px] font-normal tracking-[0.14em] leading-[1.55] text-[var(--hero-ink-primary)]">
-            {contactLines.map((line) => {
-              const lineClass = cn(
-                line.isNumeric && "tabular-nums",
-                line.href &&
-                "hover:text-[var(--hero-accent-primary)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hero-accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg-obsidian)] rounded-sm"
-              )
-
-              if (line.href) {
-                const isExternal =
-                  line.href.startsWith("http://") ||
-                  line.href.startsWith("https://")
-                return (
-                  <a
-                    key={line.text}
-                    href={line.href}
-                    target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
-                    className={lineClass}
-                  >
-                    {line.text}
-                  </a>
+        {/* Zone C — Bottom-Left Attribution Metadata + MY PROJECTS CTA */}
+        <div className="relative z-20 flex flex-wrap items-center gap-x-6 gap-y-3 sm:gap-x-8 md:max-w-[58%] lg:max-w-[60%]">
+          {contactLines.length > 0 && (
+            <div className="flex flex-col items-start gap-0.5 font-mono text-[11px] sm:text-xs lg:text-[13px] font-normal tracking-[0.14em] leading-[1.55] text-[var(--hero-ink-primary)]">
+              {contactLines.map((line) => {
+                const lineClass = cn(
+                  line.isNumeric && "tabular-nums",
+                  line.href &&
+                  "hover:text-[var(--hero-accent-primary)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--hero-accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--hero-bg-obsidian)] rounded-sm"
                 )
-              }
 
-              return (
-                <span key={line.text} className={lineClass}>
-                  {line.text}
-                </span>
-              )
-            })}
-          </div>
-        )}
+                if (line.href) {
+                  const isExternal =
+                    line.href.startsWith("http://") ||
+                    line.href.startsWith("https://")
+                  return (
+                    <a
+                      key={line.text}
+                      href={line.href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className={lineClass}
+                    >
+                      {line.text}
+                    </a>
+                  )
+                }
+
+                return (
+                  <span key={line.text} className={lineClass}>
+                    {line.text}
+                  </span>
+                )
+              })}
+            </div>
+          )}
+
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-1.5 sm:gap-2 shrink-0 rounded-full border border-[#A78BFA]/40 bg-[#7C5CFA]/15 px-3.5 py-2 sm:px-4 sm:py-2 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.12em] text-white cursor-pointer motion-safe:transition-colors motion-safe:duration-150 hover:bg-[#7C5CFA] hover:border-[#7C5CFA] active:bg-[#6D4CE8] active:border-[#6D4CE8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#020104]"
+          >
+            <span>MY PROJECTS</span>
+            <ArrowDown className="size-3.5 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
 
         {/* Zone D — Right-Side Bottom-Anchored Cutout Portrait */}
         <div className="mt-6 w-full max-w-[340px] mx-auto h-[360px] sm:max-w-[400px] sm:h-[420px] md:mt-0 md:mx-0 md:absolute md:bottom-0 md:z-10 md:w-[42%] md:max-w-[460px] md:h-[90%] md:right-[4%] lg:w-[42%] lg:max-w-[540px] lg:h-[94%] lg:right-[7%] xl:w-[40%] xl:max-w-[580px] xl:h-[95%] xl:right-[9%]">
@@ -171,10 +181,13 @@ export function HeroSectionSkeleton({ className }: { className?: string }) {
           <div className="h-3.5 w-64 sm:w-80 lg:w-96 rounded bg-white/12 motion-safe:animate-pulse" />
         </div>
 
-        {/* Bottom-Left Contact Skeleton */}
-        <div className="space-y-1.5">
-          <div className="h-3.5 w-28 rounded bg-white/15 motion-safe:animate-pulse" />
-          <div className="h-3.5 w-36 rounded bg-white/15 motion-safe:animate-pulse" />
+        {/* Bottom-Left Contact + MY PROJECTS Skeleton */}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:gap-x-8">
+          <div className="space-y-1.5">
+            <div className="h-3.5 w-28 rounded bg-white/15 motion-safe:animate-pulse" />
+            <div className="h-3.5 w-36 rounded bg-white/15 motion-safe:animate-pulse" />
+          </div>
+          <div className="h-8 sm:h-9 w-32 sm:w-36 shrink-0 rounded-full bg-white/15 border border-white/10 motion-safe:animate-pulse" />
         </div>
 
         {/* Bottom-Right Portrait Skeleton */}

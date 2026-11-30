@@ -27,18 +27,19 @@ export function ProjectsSkeleton({
           <div className="mt-4 h-5 w-80 sm:w-[440px] max-w-full rounded bg-white/[0.06] motion-safe:animate-pulse" />
         </div>
 
-        {/* 3-Column Tall Editorial Card Skeletons */}
+        {/* 3-Column Split Card Skeletons */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
           {Array.from({ length: count }).map((_, index) => (
             <div
               key={index}
-              className="flex flex-col justify-between rounded-2xl overflow-hidden bg-white/[0.04] border border-white/10 min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] p-5 sm:p-6 md:p-5 lg:p-6"
+              className="flex flex-col rounded-2xl overflow-hidden bg-white/[0.04] border border-white/10"
             >
-              {/* Top-Left Category Pill Skeleton */}
-              <div className="h-6 w-36 rounded-full bg-white/10 motion-safe:animate-pulse" />
+              {/* Top Media Frame Skeleton */}
+              <div className="w-full aspect-[2/1] bg-white/[0.06] border-b border-white/10 motion-safe:animate-pulse" />
 
               {/* Bottom Content Zone Skeleton */}
-              <div className="mt-auto pt-36 sm:pt-44 lg:pt-48 flex flex-col">
+              <div className="flex flex-col flex-1 p-5 sm:p-6 md:p-5 lg:p-6">
+                <div className="h-6 w-36 rounded-full bg-white/10 motion-safe:animate-pulse mb-3.5" />
                 <div className="h-6 w-2/3 rounded-md bg-white/10 motion-safe:animate-pulse" />
 
                 <div className="mt-3 space-y-2">
@@ -55,11 +56,13 @@ export function ProjectsSkeleton({
                 </div>
 
                 {/* Action Bar Skeleton */}
-                <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
-                  <div className="h-9 w-28 rounded-full bg-white/10 motion-safe:animate-pulse" />
-                  <div className="flex items-center gap-1">
-                    <div className="size-9 rounded-full bg-white/10 motion-safe:animate-pulse" />
-                    <div className="size-9 rounded-full bg-white/10 motion-safe:animate-pulse" />
+                <div className="mt-auto pt-5">
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+                    <div className="h-9 w-28 rounded-full bg-white/10 motion-safe:animate-pulse" />
+                    <div className="flex items-center gap-1">
+                      <div className="size-9 rounded-full bg-white/10 motion-safe:animate-pulse" />
+                      <div className="size-9 rounded-full bg-white/10 motion-safe:animate-pulse" />
+                    </div>
                   </div>
                 </div>
               </div>

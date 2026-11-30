@@ -69,7 +69,7 @@ export function ProjectCard({
       <article
         data-spotlight={spotlightState}
         className={cn(
-          "relative group flex flex-col justify-between rounded-2xl overflow-hidden bg-[var(--projects-card-bg)] border min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] motion-safe:transition-[opacity,border-color] motion-safe:duration-200",
+          "relative group flex flex-col rounded-2xl overflow-hidden bg-[var(--projects-card-bg)] border motion-safe:transition-[opacity,border-color] motion-safe:duration-200",
           isHighlighted
             ? cn("opacity-100", getHighlightBorderClass(resolvedAccentColor))
             : isDimmed
@@ -78,13 +78,13 @@ export function ProjectCard({
           className
         )}
       >
-        {/* Upper Artwork Layer (58% height) */}
+        {/* Dedicated Top Preview Frame (0% Dark Overlay) */}
         <div
-          className="absolute inset-x-0 top-0 h-[58%] bg-[var(--projects-card-artwork-bg)] overflow-hidden"
+          className="relative w-full aspect-[2/1] bg-[var(--projects-card-artwork-bg)] border-b border-white/10 overflow-hidden shrink-0"
           aria-hidden={hasImageError ? "true" : undefined}
         >
           {hasImageError ? (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 pb-10 text-center">
+            <div className="flex h-full w-full flex-col items-center justify-center gap-3 px-6 text-center">
               <span
                 className="h-px w-16 opacity-60"
                 style={{ backgroundColor: resolvedAccentColor }}
@@ -106,20 +106,10 @@ export function ProjectCard({
           )}
         </div>
 
-        {/* Protective Gradient Scrims for WCAG AA/AAA Text Legibility */}
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C0C10] via-[#0C0C10]/85 via-48% to-transparent"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0C0C10]/65 via-transparent to-transparent"
-          aria-hidden="true"
-        />
-
-        {/* Foreground Editorial Content Layer */}
-        <div className="relative z-10 flex flex-col flex-1 justify-between p-5 sm:p-6 md:p-5 lg:p-6">
-          {/* Top-Left Solid Dark Category Pill */}
-          <div className="inline-flex items-center gap-2 self-start rounded-full bg-[#0C0C10]/85 border border-white/12 px-3 py-1">
+        {/* Dedicated Dark Content Body */}
+        <div className="flex flex-col flex-1 p-5 sm:p-6 md:p-5 lg:p-6">
+          {/* Category Pill */}
+          <div className="inline-flex items-center gap-2 self-start rounded-full bg-white/[0.04] border border-white/12 px-3 py-1 mb-3.5">
             <span
               className="size-2 shrink-0 rounded-full"
               style={{ backgroundColor: resolvedAccentColor }}
@@ -130,28 +120,27 @@ export function ProjectCard({
             </span>
           </div>
 
-          {/* Bottom Content Zone */}
-          <div className="mt-auto pt-36 sm:pt-44 lg:pt-48 flex flex-col">
-            <h3 className="text-xl sm:text-[22px] font-heading font-bold tracking-tight leading-snug text-white">
-              {title}
-            </h3>
+          <h3 className="text-xl sm:text-[22px] font-heading font-bold tracking-tight leading-snug text-white">
+            {title}
+          </h3>
 
-            <p className="mt-2 font-mono text-xs sm:text-sm leading-relaxed text-white/75 line-clamp-2">
-              {shortDescription}
-            </p>
+          <p className="mt-2 font-mono text-xs sm:text-sm leading-relaxed text-white/75 line-clamp-2">
+            {shortDescription}
+          </p>
 
-            {/* Tech Stack Row (Max 4) */}
-            <div
-              className="mt-4 flex flex-wrap gap-1.5"
-              aria-label={`${title} technologies`}
-            >
-              {techStack.slice(0, 4).map((tech) => (
-                <TechPill key={tech} name={tech} variant="editorial" />
-              ))}
-            </div>
+          {/* Tech Stack Row (Max 4) */}
+          <div
+            className="mt-4 flex flex-wrap gap-1.5"
+            aria-label={`${title} technologies`}
+          >
+            {techStack.slice(0, 4).map((tech) => (
+              <TechPill key={tech} name={tech} variant="editorial" />
+            ))}
+          </div>
 
-            {/* Footer Action Bar */}
-            <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+          {/* Footer Action Bar */}
+          <div className="mt-auto pt-5">
+            <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => setIsCaseStudyOpen(true)}
