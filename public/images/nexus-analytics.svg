@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="nexus-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090E17"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="bar-teal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#169B9B"/>
+    </linearGradient>
+    <linearGradient id="bar-indigo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="area-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#nexus-bg)"/>
+
+  <!-- Browser Top Bar -->
+  <rect x="0" y="0" width="800" height="46" fill="#000000" fill-opacity="0.35"/>
+  <line x1="0" y1="46" x2="800" y2="46" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+  <!-- Window Dots -->
+  <circle cx="32" cy="23" r="6" fill="#F87171"/>
+  <circle cx="50" cy="23" r="6" fill="#FBBF24"/>
+  <circle cx="68" cy="23" r="6" fill="#34D399"/>
+
+  <!-- URL Bar -->
+  <rect x="250" y="10" width="300" height="26" rx="13" fill="#000000" fill-opacity="0.4" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <circle cx="270" cy="23" r="3.5" fill="#2DD4BF"/>
+  <text x="285" y="27" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="12" font-weight="500">telemetry.nexus.io/live</text>
+
+  <!-- Top Right Badge -->
+  <rect x="710" y="11" width="65" height="24" rx="6" fill="#169B9B" fill-opacity="0.2" stroke="#2DD4BF" stroke-opacity="0.4"/>
+  <text x="742" y="27" fill="#2DD4BF" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">60 FPS</text>
+
+  <!-- Chart Grid Lines -->
+  <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+    <line x1="60" y1="120" x2="740" y2="120"/>
+    <line x1="60" y1="190" x2="740" y2="190"/>
+    <line x1="60" y1="260" x2="740" y2="260"/>
+    <line x1="60" y1="330" x2="740" y2="330"/>
+    <line x1="60" y1="400" x2="740" y2="400"/>
+  </g>
+
+  <!-- Y-Axis Labels -->
+  <g fill="#64748B" font-family="ui-monospace, monospace" font-size="10">
+    <text x="35" y="124">1.2M</text>
+    <text x="35" y="194">900k</text>
+    <text x="35" y="264">600k</text>
+    <text x="35" y="334">300k</text>
+    <text x="45" y="404">0</text>
+  </g>
+
+  <!-- Glowing Area Fill Under Wave -->
+  <path d="M 90 400 L 90 280 Q 140 220 190 250 T 290 190 T 390 160 T 490 220 T 590 150 T 690 130 L 690 400 Z" fill="url(#area-glow)"/>
+
+  <!-- Smooth Trend Line -->
+  <path d="M 90 280 Q 140 220 190 250 T 290 190 T 390 160 T 490 220 T 590 150 T 690 130" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Dynamic Column Bars (Telemetry Streams) -->
+  <g rx="4">
+    <rect x="110" y="320" width="18" height="80" rx="4" fill="url(#bar-indigo)" opacity="0.6"/>
+    <rect x="150" y="270" width="18" height="130" rx="4" fill="url(#bar-indigo)" opacity="0.75"/>
+    <rect x="190" y="220" width="18" height="180" rx="4" fill="url(#bar-teal)"/>
+    <rect x="230" y="300" width="18" height="100" rx="4" fill="url(#bar-indigo)" opacity="0.6"/>
+    <rect x="270" y="180" width="18" height="220" rx="4" fill="url(#bar-teal)"/>
+    <rect x="310" y="240" width="18" height="160" rx="4" fill="url(#bar-indigo)" opacity="0.8"/>
+    <rect x="350" y="150" width="18" height="250" rx="4" fill="url(#bar-teal)"/>
+    <rect x="390" y="280" width="18" height="120" rx="4" fill="url(#bar-indigo)" opacity="0.7"/>
+    <rect x="430" y="210" width="18" height="190" rx="4" fill="url(#bar-indigo)" opacity="0.85"/>
+    <rect x="470" y="170" width="18" height="230" rx="4" fill="url(#bar-teal)"/>
+    <rect x="510" y="260" width="18" height="140" rx="4" fill="url(#bar-indigo)" opacity="0.7"/>
+    <rect x="550" y="140" width="18" height="260" rx="4" fill="url(#bar-teal)"/>
+    <rect x="590" y="200" width="18" height="200" rx="4" fill="url(#bar-indigo)" opacity="0.8"/>
+    <rect x="630" y="120" width="18" height="280" rx="4" fill="url(#bar-teal)"/>
+    <rect x="670" y="180" width="18" height="220" rx="4" fill="url(#bar-indigo)" opacity="0.75"/>
+  </g>
+
+  <!-- Metric Badges Floating -->
+  <g transform="translate(60, 60)">
+    <rect x="0" y="0" width="170" height="42" rx="8" fill="#000000" fill-opacity="0.5" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="14" y="18" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-transform="uppercase">Ingest Velocity</text>
+    <text x="14" y="34" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="14" font-weight="700">1.2M events/s</text>
+  </g>
+
+  <g transform="translate(250, 60)">
+    <rect x="0" y="0" width="160" height="42" rx="8" fill="#000000" fill-opacity="0.5" stroke="#2DD4BF" stroke-opacity="0.2"/>
+    <text x="14" y="18" fill="#2DD4BF" font-family="system-ui, sans-serif" font-size="10" font-weight="600" text-transform="uppercase">Query Latency</text>
+    <text x="14" y="34" fill="#34D399" font-family="ui-monospace, monospace" font-size="14" font-weight="700">870ms (4.8x)</text>
+  </g>
+
+  <!-- Bottom Bar -->
+  <rect x="0" y="454" width="800" height="46" fill="#000000" fill-opacity="0.4"/>
+  <line x1="0" y1="454" x2="800" y2="454" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="30" y="482" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11">Pipeline: Kafka Stream → Partition Cache → Sub-sec Aggregation</text>
+  <circle cx="740" cy="477" r="4" fill="#34D399"/>
+  <text x="752" y="481" fill="#34D399" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Online</text>
+</svg>

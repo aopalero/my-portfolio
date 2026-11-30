@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="doc-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090E17"/>
+      <stop offset="40%" stop-color="#0C1B2A"/>
+      <stop offset="100%" stop-color="#062E25"/>
+    </linearGradient>
+    <linearGradient id="card-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1F2D"/>
+      <stop offset="100%" stop-color="#081720"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#doc-bg)"/>
+
+  <!-- Browser Top Bar -->
+  <rect x="0" y="0" width="800" height="46" fill="#000000" fill-opacity="0.35"/>
+  <line x1="0" y1="46" x2="800" y2="46" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+
+  <!-- Window Dots -->
+  <circle cx="32" cy="23" r="6" fill="#F87171"/>
+  <circle cx="50" cy="23" r="6" fill="#FBBF24"/>
+  <circle cx="68" cy="23" r="6" fill="#34D399"/>
+
+  <!-- URL Bar -->
+  <rect x="250" y="10" width="300" height="26" rx="13" fill="#000000" fill-opacity="0.4" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <circle cx="270" cy="23" r="3.5" fill="#34D399"/>
+  <text x="285" y="27" fill="#34D399" font-family="ui-monospace, monospace" font-size="12" font-weight="500">docuscribe.ai/analyze</text>
+
+  <!-- Top Right SOC-2 Badge -->
+  <rect x="710" y="11" width="65" height="24" rx="6" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-opacity="0.4"/>
+  <text x="742" y="27" fill="#34D399" font-family="system-ui, sans-serif" font-size="11" font-weight="700" text-anchor="middle">SOC-2</text>
+
+  <!-- Dual-Pane Workspace Container -->
+  <!-- Left Pane: PDF Document Analysis -->
+  <g transform="translate(40, 70)">
+    <rect x="0" y="0" width="340" height="360" rx="12" fill="url(#card-grad)" stroke="#FFFFFF" stroke-opacity="0.08"/>
+    
+    <!-- Pane Header -->
+    <rect x="0" y="0" width="340" height="38" rx="12" fill="#000000" fill-opacity="0.3"/>
+    <path d="M 0 26 L 0 38 L 340 38 L 340 26 Z" fill="#000000" fill-opacity="0.3"/>
+    <text x="16" y="24" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Enterprise_Agreement_v4.pdf</text>
+    <rect x="270" y="9" width="55" height="20" rx="4" fill="#2DD4BF" fill-opacity="0.15"/>
+    <text x="297" y="23" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="10" text-anchor="middle">Page 14</text>
+
+    <!-- Document Content Lines -->
+    <g transform="translate(20, 56)">
+      <rect x="0" y="0" width="220" height="8" rx="4" fill="#475569" opacity="0.6"/>
+      <rect x="0" y="16" width="300" height="8" rx="4" fill="#334155" opacity="0.8"/>
+      <rect x="0" y="32" width="280" height="8" rx="4" fill="#334155" opacity="0.8"/>
+      <rect x="0" y="48" width="290" height="8" rx="4" fill="#334155" opacity="0.8"/>
+
+      <!-- Highlighted Clause Section -->
+      <rect x="-8" y="70" width="316" height="68" rx="6" fill="#169B9B" fill-opacity="0.18" stroke="#2DD4BF" stroke-opacity="0.4"/>
+      <text x="4" y="86" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="10" font-weight="600">§ 14.2 Termination &amp; Indemnity Obligations</text>
+      <rect x="4" y="96" width="290" height="7" rx="3.5" fill="#2DD4BF" opacity="0.7"/>
+      <rect x="4" y="110" width="260" height="7" rx="3.5" fill="#2DD4BF" opacity="0.7"/>
+      <rect x="4" y="124" width="210" height="7" rx="3.5" fill="#2DD4BF" opacity="0.5"/>
+
+      <!-- More Document Lines -->
+      <rect x="0" y="156" width="270" height="8" rx="4" fill="#334155" opacity="0.8"/>
+      <rect x="0" y="172" width="295" height="8" rx="4" fill="#334155" opacity="0.8"/>
+      <rect x="0" y="188" width="240" height="8" rx="4" fill="#334155" opacity="0.8"/>
+      <rect x="0" y="204" width="285" height="8" rx="4" fill="#334155" opacity="0.8"/>
+      <rect x="0" y="220" width="190" height="8" rx="4" fill="#475569" opacity="0.5"/>
+    </g>
+  </g>
+
+  <!-- Right Pane: Structured Extraction & Citation Tree -->
+  <g transform="translate(420, 70)">
+    <rect x="0" y="0" width="340" height="360" rx="12" fill="url(#card-grad)" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+    <!-- Pane Header -->
+    <rect x="0" y="0" width="340" height="38" rx="12" fill="#000000" fill-opacity="0.3"/>
+    <path d="M 0 26 L 0 38 L 340 38 L 340 26 Z" fill="#000000" fill-opacity="0.3"/>
+    <text x="16" y="24" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Extracted Clauses &amp; Entity Map</text>
+    <circle cx="315" cy="19" r="4" fill="#34D399"/>
+
+    <!-- Extracted Entity Card 1 -->
+    <g transform="translate(16, 54)">
+      <rect x="0" y="0" width="308" height="76" rx="8" fill="#051D18" stroke="#10B981" stroke-opacity="0.35"/>
+      <text x="12" y="20" fill="#34D399" font-family="system-ui, sans-serif" font-size="10" font-weight="700">ENTITY: INDEMNITY_CAP</text>
+      <rect x="235" y="8" width="60" height="18" rx="4" fill="#10B981" fill-opacity="0.2"/>
+      <text x="265" y="21" fill="#34D399" font-family="ui-monospace, monospace" font-size="9" font-weight="700" text-anchor="middle">VERIFIED</text>
+      <text x="12" y="42" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="13" font-weight="600">$5,000,000.00 USD</text>
+      <text x="12" y="62" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Citation: p.14, ln 22-26 (99.2% match)</text>
+    </g>
+
+    <!-- Extracted Entity Card 2 -->
+    <g transform="translate(16, 142)">
+      <rect x="0" y="0" width="308" height="76" rx="8" fill="#09182B" stroke="#38BDF8" stroke-opacity="0.25"/>
+      <text x="12" y="20" fill="#38BDF8" font-family="system-ui, sans-serif" font-size="10" font-weight="700">CLAUSE: GOVERNING_LAW</text>
+      <rect x="235" y="8" width="60" height="18" rx="4" fill="#38BDF8" fill-opacity="0.2"/>
+      <text x="265" y="21" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="9" font-weight="700" text-anchor="middle">VERIFIED</text>
+      <text x="12" y="42" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="12" font-weight="600">State of Delaware, USA</text>
+      <text x="12" y="62" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Citation: p.18, ln 4-7 (98.7% match)</text>
+    </g>
+
+    <!-- Extracted Entity Card 3 -->
+    <g transform="translate(16, 230)">
+      <rect x="0" y="0" width="308" height="82" rx="8" fill="#131722" stroke="#818CF8" stroke-opacity="0.25"/>
+      <text x="12" y="20" fill="#818CF8" font-family="system-ui, sans-serif" font-size="10" font-weight="700">AUDIT METRIC: RECURRING AUDIT CYCLE</text>
+      <text x="12" y="44" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="12" font-weight="600">Quarterly (90-day intervals)</text>
+      <text x="12" y="66" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">Automated Pipeline: BM25 + pgvector</text>
+    </g>
+  </g>
+
+  <!-- Connective Sync Line Between Panes -->
+  <path d="M 360 200 L 420 180" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="4,4" opacity="0.7"/>
+  <circle cx="360" cy="200" r="4" fill="#2DD4BF"/>
+  <circle cx="420" cy="180" r="4" fill="#2DD4BF"/>
+
+  <!-- Bottom Bar -->
+  <rect x="0" y="454" width="800" height="46" fill="#000000" fill-opacity="0.4"/>
+  <line x1="0" y1="454" x2="800" y2="454" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="30" y="482" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="11">Vector Pipeline: BM25 Dense Search • Ephemeral SOC-2 Pipeline</text>
+  <circle cx="740" cy="477" r="4" fill="#34D399"/>
+  <text x="752" y="481" fill="#34D399" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Verified</text>
+</svg>

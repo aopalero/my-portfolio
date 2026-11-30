@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Section Prototype - Abel Palero Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .font-didot { font-family: 'Playfair Display', Georgia, serif; }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] dark:bg-[#090E17] text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Prototype Theme Switcher & State Bar -->
+  <div class="sticky top-0 z-50 bg-white/85 dark:bg-[#0D1520]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 px-4 py-2.5 transition-colors">
+    <div class="max-w-[800px] mx-auto flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2">
+        <span class="inline-block size-2 rounded-full bg-[#0891B2] dark:bg-[#22D3EE]"></span>
+        <span class="font-bold text-[#0D2137] dark:text-white">Streamlined Contact Hub</span>
+        <span class="hidden sm:inline text-slate-400">|</span>
+        <span class="hidden sm:inline text-slate-500 dark:text-slate-400">Design Specification Prototype (No Subtitle & No Badge)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          onclick="toggleSkeleton()"
+          id="skeleton-btn"
+          class="px-2.5 py-1 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+        >
+          View Skeleton
+        </button>
+        <button
+          onclick="toggleTheme()"
+          class="px-3 py-1 text-xs font-semibold rounded-lg border border-[#0891B2]/30 dark:border-[#22D3EE]/30 bg-[#0891B2]/10 dark:bg-[#22D3EE]/10 text-[#0891B2] dark:text-[#22D3EE] hover:bg-[#0891B2]/20 dark:hover:bg-[#22D3EE]/20 transition"
+        >
+          🌓 Toggle Dark Mode
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loaded Contact Section Container -->
+  <div id="content-view">
+    <section id="contact" class="scroll-mt-16 w-full py-8 sm:py-10 md:py-12 px-4 sm:px-6 transition-colors">
+      <div class="w-full max-w-[800px] mx-auto">
+        
+        <!-- Section Header (Streamlined - Title Only) -->
+        <div class="text-center mb-6 sm:mb-8">
+          <h2 id="contact-heading" class="font-didot font-bold text-2xl sm:text-3xl text-[#0D2137] dark:text-white tracking-tight">
+            Get in Touch
+          </h2>
+        </div>
+
+        <!-- Formless Contact Hub Card -->
+        <div class="bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 sm:p-8 md:p-10 shadow-sm relative overflow-hidden transition-colors">
+
+          <!-- Editorial Pitch -->
+          <h3 class="font-didot font-bold text-xl sm:text-2xl text-[#0D2137] dark:text-white mb-2">
+            Let's build something remarkable together.
+          </h3>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl mb-8 leading-relaxed">
+            I'm always open to discussing new engineering challenges, modern web applications, or joining forward-thinking engineering teams.
+          </p>
+
+          <!-- Direct Actions Cluster -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-8">
+            
+            <!-- Primary Direct Email CTA Button -->
+            <a
+              href="mailto:abelochavillo.palero@gmail.com?subject=Hello%20Abel%20-%20Project%20Inquiry"
+              class="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-bold tracking-wide text-xs sm:text-sm uppercase whitespace-nowrap bg-[#0891B2] hover:bg-[#0E7490] active:bg-[#155E75] text-white dark:bg-[#22D3EE] dark:text-[#090E17] dark:hover:bg-[#06B6D4] dark:active:bg-[#0891B2] dark:active:text-white shadow-[0_4px_14px_0_rgba(8,145,178,0.32)] hover:shadow-[0_6px_18px_0_rgba(8,145,178,0.42)] dark:shadow-[0_4px_20px_0_rgba(34,211,238,0.35)] dark:hover:shadow-[0_6px_24px_0_rgba(34,211,238,0.45)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0891B2] dark:focus:ring-[#22D3EE] focus:ring-offset-2"
+              aria-label="Send direct email to Abel Palero"
+            >
+              <svg class="size-4.5 group-hover:scale-110 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              Send an Email
+            </a>
+
+            <!-- Copy Email Utility Pill -->
+            <button
+              id="copy-pill-btn"
+              onclick="copyEmail()"
+              class="group flex-1 flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-slate-50/80 dark:bg-slate-900/60 hover:bg-slate-100/90 dark:hover:bg-slate-800/80 hover:border-slate-300 dark:hover:border-slate-700 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0891B2] dark:focus:ring-[#22D3EE] focus:ring-offset-2"
+              aria-label="Copy email address to clipboard"
+            >
+              <div class="flex items-center gap-2 overflow-hidden">
+                <span class="text-slate-400 group-hover:text-[#0891B2] dark:group-hover:text-[#22D3EE] transition-colors font-mono">@</span>
+                <span class="font-mono text-xs sm:text-sm text-slate-700 dark:text-slate-300 truncate select-all">abelochavillo.palero@gmail.com</span>
+              </div>
+              <div id="copy-badge-pill" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:text-[#0891B2] dark:group-hover:text-[#22D3EE] transition-colors">
+                <svg id="copy-icon-svg" class="size-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span id="copy-text-label">Copy</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Hidden Screen Reader Live Region -->
+          <div id="sr-feedback" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+          <!-- Section Divider -->
+          <div class="relative my-8">
+            <div class="absolute inset-0 flex items-center">
+              <div class="w-full border-t border-slate-200/80 dark:border-slate-800/80"></div>
+            </div>
+            <div class="relative flex justify-center text-xs uppercase">
+              <span class="bg-white dark:bg-[#0D1520] px-3 text-slate-400 dark:text-slate-500 font-medium tracking-wider">
+                Or connect across networks
+              </span>
+            </div>
+          </div>
+
+          <!-- Social Connect Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            
+            <!-- LinkedIn Card -->
+            <a
+              href="https://linkedin.com/in/aopalero"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between p-4 rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#0891B2] dark:focus:ring-[#22D3EE]"
+              aria-label="Connect with Abel Palero on LinkedIn (opens in a new tab)"
+            >
+              <div class="flex items-center gap-3.5">
+                <div class="size-10 rounded-lg bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 flex items-center justify-center text-slate-700 dark:text-slate-300 group-hover:text-[#0891B2] dark:group-hover:text-[#22D3EE] group-hover:border-[#0891B2]/30 dark:group-hover:border-[#22D3EE]/30 transition-colors">
+                  <svg class="size-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9h2.77v8.37H6.46V10.9M7.85 6.64a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28Z"/></svg>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-[#0D2137] dark:text-white group-hover:text-[#0891B2] dark:group-hover:text-[#22D3EE] transition-colors">LinkedIn</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">/in/aopalero</p>
+                </div>
+              </div>
+              <svg class="size-4.5 text-slate-400 group-hover:text-[#0891B2] dark:group-hover:text-[#22D3EE] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17 17 7M7 7h10v10"></path></svg>
+            </a>
+
+            <!-- GitHub Card -->
+            <a
+              href="https://github.com/aopalero"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between p-4 rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/60 dark:bg-slate-900/40 hover:bg-slate-100/80 dark:hover:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#0891B2] dark:focus:ring-[#22D3EE]"
+              aria-label="View Abel Palero's open-source projects on GitHub (opens in a new tab)"
+            >
+              <div class="flex items-center gap-3.5">
+                <div class="size-10 rounded-lg bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 flex items-center justify-center text-slate-700 dark:text-slate-300 group-hover:text-[#0891B2] dark:group-hover:text-[#22D3EE] group-hover:border-[#0891B2]/30 dark:group-hover:border-[#22D3EE]/30 transition-colors">
+                  <svg class="size-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                </div>
+                <div>
+                  <p class="text-sm font-bold text-[#0D2137] dark:text-white group-hover:text-[#0891B2] dark:group-hover:text-[#22D3EE] transition-colors">GitHub</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">/aopalero</p>
+                </div>
+              </div>
+              <svg class="size-4.5 text-slate-400 group-hover:text-[#0891B2] dark:group-hover:text-[#22D3EE] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17 17 7M7 7h10v10"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Minimalist Centered Footer -->
+        <footer class="mt-12 sm:mt-16 text-center text-xs text-slate-500 dark:text-slate-400 font-sans tracking-wide">
+          <p>© 2026 Abel Palero. All rights reserved.</p>
+          <p class="mt-1 text-[11px] text-slate-400 dark:text-slate-500">Built with React, Next.js, TypeScript & Tailwind CSS</p>
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <!-- Zero-CLS Skeleton View (Hidden by default) -->
+  <div id="skeleton-view" class="hidden">
+    <section class="scroll-mt-16 w-full py-8 sm:py-10 md:py-12 px-4 sm:px-6 transition-colors" role="status" aria-busy="true">
+      <div class="w-full max-w-[800px] mx-auto">
+        
+        <!-- Header Skeleton (Streamlined) -->
+        <div class="flex flex-col items-center text-center mb-6 sm:mb-8">
+          <div class="h-8 w-44 sm:w-52 rounded-lg bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+        </div>
+
+        <!-- Card Skeleton (Streamlined - Zero-CLS directly starting with headline) -->
+        <div class="bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 sm:p-8 md:p-10 shadow-sm">
+          <!-- Card Headline Skeleton -->
+          <div class="h-7 sm:h-8 w-4/5 sm:w-3/5 rounded-lg bg-slate-200 dark:bg-slate-800 animate-pulse mb-3"></div>
+
+          <!-- Description Skeleton (2 lines) -->
+          <div class="space-y-2 mb-8 max-w-lg">
+            <div class="h-4 w-full rounded bg-slate-200/70 dark:bg-slate-800/70 animate-pulse"></div>
+            <div class="h-4 w-3/4 rounded bg-slate-200/70 dark:bg-slate-800/70 animate-pulse"></div>
+          </div>
+
+          <!-- Action Cluster Skeleton -->
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-8">
+            <div class="h-12 sm:h-11 w-full sm:w-44 rounded-xl bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+            <div class="h-12 sm:h-11 w-full sm:flex-1 rounded-xl bg-slate-200/80 dark:bg-slate-800/80 animate-pulse"></div>
+          </div>
+
+          <!-- Divider Skeleton -->
+          <div class="h-px w-full bg-slate-200/80 dark:border-slate-800/80 mb-6"></div>
+
+          <!-- Social Cards Grid Skeleton -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <div class="h-[72px] rounded-xl bg-slate-100 dark:bg-slate-900 animate-pulse border border-slate-200/60 dark:border-slate-800/60"></div>
+            <div class="h-[72px] rounded-xl bg-slate-100 dark:bg-slate-900 animate-pulse border border-slate-200/60 dark:border-slate-800/60"></div>
+          </div>
+        </div>
+
+        <!-- Footer Skeleton -->
+        <div class="flex flex-col items-center mt-12 sm:mt-16 space-y-1.5">
+          <div class="h-3.5 w-56 rounded bg-slate-200/70 dark:bg-slate-800/70 animate-pulse"></div>
+          <div class="h-3 w-40 rounded bg-slate-200/50 dark:bg-slate-800/50 animate-pulse"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function toggleSkeleton() {
+      const content = document.getElementById('content-view');
+      const skeleton = document.getElementById('skeleton-view');
+      const btn = document.getElementById('skeleton-btn');
+      
+      const isSkeleton = skeleton.classList.contains('hidden');
+      if (isSkeleton) {
+        content.classList.add('hidden');
+        skeleton.classList.remove('hidden');
+        btn.textContent = 'View Loaded State';
+      } else {
+        skeleton.classList.add('hidden');
+        content.classList.remove('hidden');
+        btn.textContent = 'View Skeleton';
+      }
+    }
+
+    function copyEmail() {
+      const email = 'abelochavillo.palero@gmail.com';
+      navigator.clipboard.writeText(email).then(() => {
+        const badge = document.getElementById('copy-badge-pill');
+        const icon = document.getElementById('copy-icon-svg');
+        const text = document.getElementById('copy-text-label');
+        const sr = document.getElementById('sr-feedback');
+        
+        // Swapping to Copied state
+        badge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 transition-all';
+        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>';
+        text.textContent = 'Copied!';
+        sr.textContent = 'Email address copied to clipboard';
+
+        setTimeout(() => {
+          badge.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:text-[#0891B2] dark:group-hover:text-[#22D3EE] transition-colors';
+          icon.innerHTML = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>';
+          text.textContent = 'Copy';
+          sr.textContent = '';
+        }, 2000);
+      }).catch(err => {
+        console.error('Clipboard copy failed:', err);
+      });
+    }
+  </script>
+</body>
+</html>

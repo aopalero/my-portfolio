@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills Section: 17-Skill Merged Capsule Cloud - UI/UX Prototype</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            teal: {
+              400: '#2DD4BF',
+              500: '#14B8A6',
+              600: '#169B9B',
+              700: '#117E7E',
+              800: '#0D6767',
+            },
+            canvas: {
+              light: '#F8F9FA',
+              dark: '#090E17',
+            },
+            card: {
+              light: '#FFFFFF',
+              dark: '#0D1520',
+            },
+            brand: {
+              heading: '#0D2137',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* 800px Container Guideline Overlay */
+    .container-guide {
+      outline: 1.5px dashed rgba(22, 155, 155, 0.45);
+      outline-offset: -1px;
+    }
+
+    /* Capsule tactile micro-interaction: smooth subtle -2px lift */
+    .skill-capsule-item {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.2s ease,
+                  background-color 0.2s ease;
+      will-change: transform;
+    }
+
+    .skill-capsule-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .skill-capsule-item:active {
+      transform: translateY(0) scale(0.99);
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] dark:bg-[#090E17] text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200 antialiased selection:bg-[#169B9B]/20 selection:text-[#169B9B]">
+
+  <!-- Top Prototype Control Bar (Fixed) -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/95 dark:bg-[#0D1520]/95 border-b border-slate-200/80 dark:border-slate-800/80 backdrop-blur-md px-3 sm:px-6 py-2.5 text-xs shadow-xs">
+    <div class="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Title & Gate Status -->
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider text-[10px] bg-teal-50 dark:bg-teal-950/60 text-[#169B9B] dark:text-[#2DD4BF] border border-teal-200 dark:border-teal-800/60">
+          <span class="size-1.5 rounded-full bg-[#169B9B]"></span>
+          Design-First Gate Cleared
+        </span>
+        <span class="font-semibold text-slate-800 dark:text-slate-100 hidden sm:inline">
+          Skills: 17-Skill Merged Capsule Cloud
+        </span>
+        <span class="text-slate-400 dark:text-slate-500 font-mono text-[11px] hidden md:inline">
+          [max-w-[800px] | 3 Balanced Rows | CLS = 0.00]
+        </span>
+      </div>
+
+      <!-- Controls & State Switchers -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- State Switcher -->
+        <div class="flex items-center rounded-lg bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200/80 dark:border-slate-800">
+          <button id="btn-state-cloud" onclick="switchState('cloud')" class="px-2.5 py-1 rounded-md font-semibold text-[11px] bg-white dark:bg-[#0D1520] text-slate-800 dark:text-white shadow-2xs">
+            Capsule Cloud (17)
+          </button>
+          <button id="btn-state-skeleton" onclick="switchState('skeleton')" class="px-2.5 py-1 rounded-md font-semibold text-[11px] text-slate-500 hover:text-slate-900 dark:hover:text-white">
+            Skeleton
+          </button>
+          <button id="btn-state-empty" onclick="switchState('empty')" class="px-2.5 py-1 rounded-md font-semibold text-[11px] text-slate-500 hover:text-slate-900 dark:hover:text-white">
+            Empty
+          </button>
+          <button id="btn-state-error" onclick="switchState('error')" class="px-2.5 py-1 rounded-md font-semibold text-[11px] text-slate-500 hover:text-slate-900 dark:hover:text-white">
+            Error
+          </button>
+        </div>
+
+        <!-- 800px Column Guides Toggle -->
+        <button id="btn-guide-toggle" onclick="toggleGuides()" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1520] text-slate-700 dark:text-slate-300 font-medium hover:border-[#169B9B]/50 transition-colors flex items-center gap-1.5" title="Toggle 800px Container Alignment Guides">
+          <svg class="size-3.5 text-[#169B9B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+          </svg>
+          <span class="hidden sm:inline">800px Guide</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0D1520] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors" title="Toggle Light/Dark Theme">
+          <svg id="theme-icon-sun" class="size-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="theme-icon-moon" class="size-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Prototype Body Wrap -->
+  <main class="pt-16 pb-20 w-full overflow-x-hidden">
+
+    <!-- ========================================================================= -->
+    <!-- PRECEDING SECTION CONTEXT: Featured Projects Bottom Half-Padding          -->
+    <!-- ========================================================================= -->
+    <div class="w-full bg-[#F8F9FA] dark:bg-[#090E17] border-b border-dashed border-slate-200 dark:border-slate-800/80 transition-colors">
+      <div id="guide-container-projects" class="w-full max-w-[800px] mx-auto px-4 sm:px-6 pt-4 pb-8 sm:pb-10 md:pb-12 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200/60 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs font-mono mb-2">
+          <span>▲ Preceding Section: Featured Projects</span>
+          <span>•</span>
+          <span class="text-[#169B9B] font-semibold">pb-8 sm:pb-10 md:pb-12 (48px desktop)</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 opacity-40">
+          <div class="h-10 rounded-lg bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-[10px] font-mono">Showcase Project 1</div>
+          <div class="h-10 rounded-lg bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-[10px] font-mono">Showcase Project 2</div>
+          <div class="h-10 rounded-lg bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-[10px] font-mono">Showcase Project 3</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inter-Section Gap Indicator Badge -->
+    <div class="w-full flex justify-center -my-3.5 relative z-20 pointer-events-none">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 text-[11px] font-mono font-bold text-[#169B9B] dark:text-[#2DD4BF] shadow-xs">
+        <svg class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+        </svg>
+        Symmetric Half-Padding Gap: 96px Desktop (48px + 48px) | 80px Tablet | 64px Mobile
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- TARGET SECTION: SKILLS SECTION (17-SKILL MERGED CAPSULE CLOUD)            -->
+    <!-- ========================================================================= -->
+    <section
+      id="skills"
+      class="scroll-mt-16 w-full py-8 sm:py-10 md:py-12 px-4 sm:px-6 bg-[#F8F9FA] dark:bg-[#090E17] transition-colors duration-200 relative"
+      aria-labelledby="skills-heading"
+    >
+      <!-- Strict 800px Column Constraint -->
+      <div id="guide-container-skills" class="w-full max-w-[800px] mx-auto relative">
+
+        <!-- Visual 800px Column Boundary Marker Tags (Active when Guide Toggled) -->
+        <div id="guide-indicators" class="hidden absolute -top-7 inset-x-0 flex justify-between text-[10px] font-mono text-[#169B9B] dark:text-[#2DD4BF] pointer-events-none">
+          <span>|← max-w-[800px] Column Boundary</span>
+          <span>Column Boundary →|</span>
+        </div>
+
+        <!-- Section Header (Global Centered Section Title Standard) -->
+        <div class="text-center mb-6 sm:mb-8">
+          <h2
+            id="skills-heading"
+            class="text-2xl sm:text-3xl font-bold text-[#0D2137] dark:text-white tracking-tight leading-tight"
+          >
+            Skills
+          </h2>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- STATE 1: STATIC CAPSULE CLOUD (NORMAL LOADED STATE - 17 SKILLS)    -->
+        <!-- =================================================================== -->
+        <div id="state-cloud" class="block w-full">
+          <!-- Centered Flex-Wrap Cloud Container: 3 Balanced Rows on Desktop within 800px -->
+          <div
+            class="flex flex-wrap items-center gap-2.5 sm:gap-3 justify-center"
+            role="list"
+            aria-label="Technical skills and proficiencies"
+          >
+            <!-- 1. Next.js (Sky Blue, Nextjs) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm3.8 14.5l-5.6-7.8v7.8H8.5V7.5h1.7l5.6 7.8V7.5h1.7v9h-1.7z"/>
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">Next.js</span>
+            </div>
+
+            <!-- 2. React.js (Mint, React) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)" />
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">React.js</span>
+            </div>
+
+            <!-- 3. TypeScript (Violet, Code2) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">TypeScript</span>
+            </div>
+
+            <!-- 4. Tailwind CSS (Teal, Wind) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-teal-100 dark:bg-teal-500/20 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M17.7 7.7a4 4 0 0 0-5.7 0L10 9.7l-2-2a4 4 0 0 0-5.7 5.7L4 15l2 2a4 4 0 0 0 5.7 0L14 14.7l2 2a4 4 0 0 0 5.7-5.7L20 9.3l-2.3-1.6z" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">Tailwind CSS</span>
+            </div>
+
+            <!-- 5. Shadcn UI (Amber, Layout) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <line x1="3" y1="9" x2="21" y2="9" />
+                  <line x1="9" y1="21" x2="9" y2="9" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">Shadcn UI</span>
+            </div>
+
+            <!-- 6. UI/UX Design (Rose, Palette) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-pink-100 dark:bg-pink-500/20 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                  <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">UI/UX Design</span>
+            </div>
+
+            <!-- 7. PHP (Lavender, FileCode) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                  <path d="m10 13-2 2 2 2" />
+                  <path d="m14 17 2-2-2-2" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">PHP</span>
+            </div>
+
+            <!-- 8. Laravel (Coral, Flame) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">Laravel</span>
+            </div>
+
+            <!-- 9. Zod (Amber, ShieldCheck) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">Zod</span>
+            </div>
+
+            <!-- 10. PostgreSQL (Sky Blue, Database) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">PostgreSQL</span>
+            </div>
+
+            <!-- 11. MySQL (Teal, Database) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-teal-100 dark:bg-teal-500/20 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">MySQL</span>
+            </div>
+
+            <!-- 12. Supabase (Mint, Bolt) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m13 2-2 10h6l-7 10 2-10H6l7-10z" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">Supabase</span>
+            </div>
+
+            <!-- 13. Database Design (Violet, Network) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="16" y="16" width="6" height="6" rx="1" />
+                  <rect x="2" y="16" width="6" height="6" rx="1" />
+                  <rect x="9" y="2" width="6" height="6" rx="1" />
+                  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
+                  <path d="M12 12V8" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">Database Design</span>
+            </div>
+
+            <!-- 14. AI Integration (Sky Blue, Bot) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 8V4H8" />
+                  <rect width="16" height="12" x="4" y="8" rx="2" />
+                  <path d="M2 14h2" />
+                  <path d="M20 14h2" />
+                  <path d="M15 13v2" />
+                  <path d="M9 13v2" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">AI Integration</span>
+            </div>
+
+            <!-- 15. Antigravity (Rose, Sparkles) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-pink-100 dark:bg-pink-500/20 text-pink-600 dark:text-pink-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">Antigravity</span>
+            </div>
+
+            <!-- 16. Git & GitHub (Lavender, GitBranch) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="3" x2="6" y2="15" />
+                  <circle cx="18" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <path d="M18 9a9 9 0 0 1-9 9" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">Git & GitHub</span>
+            </div>
+
+            <!-- 17. Vercel (Coral, Triangle) -->
+            <div role="listitem" class="skill-capsule-item inline-flex items-center h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 shadow-xs hover:border-[#169B9B]/50 dark:hover:border-teal-500/50 hover:shadow-sm select-none cursor-default">
+              <span class="size-8 sm:size-9 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                <svg class="size-4 sm:size-4.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L2 20h20L12 2z" />
+                </svg>
+              </span>
+              <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap text-[#0D2137] dark:text-slate-100 pl-2.5 sm:pl-3">Vercel</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- STATE 2: LOADING SKELETON (CLS = 0.00 GUARANTEE - 17 CAPSULES)     -->
+        <!-- =================================================================== -->
+        <div id="state-skeleton" class="hidden w-full">
+          <!-- Static Centered Flex-Wrap Skeleton Pill Cloud matching 17 calibrated widths -->
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 justify-center" aria-hidden="true">
+            <!-- 1. Next.js: w-16 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-16"></div>
+            </div>
+            <!-- 2. React.js: w-16 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-16"></div>
+            </div>
+            <!-- 3. TypeScript: w-24 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-24"></div>
+            </div>
+            <!-- 4. Tailwind CSS: w-24 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-24"></div>
+            </div>
+            <!-- 5. Shadcn UI: w-20 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-20"></div>
+            </div>
+            <!-- 6. UI/UX Design: w-24 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-24"></div>
+            </div>
+            <!-- 7. PHP: w-10 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-10"></div>
+            </div>
+            <!-- 8. Laravel: w-16 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-16"></div>
+            </div>
+            <!-- 9. Zod: w-10 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-10"></div>
+            </div>
+            <!-- 10. PostgreSQL: w-24 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-24"></div>
+            </div>
+            <!-- 11. MySQL: w-14 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-14"></div>
+            </div>
+            <!-- 12. Supabase: w-20 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-20"></div>
+            </div>
+            <!-- 13. Database Design: w-28 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-28"></div>
+            </div>
+            <!-- 14. AI Integration: w-28 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-28"></div>
+            </div>
+            <!-- 15. Antigravity: w-24 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-24"></div>
+            </div>
+            <!-- 16. Git & GitHub: w-24 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-24"></div>
+            </div>
+            <!-- 17. Vercel: w-14 -->
+            <div class="h-11 sm:h-12 rounded-full border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0D1520] pl-1.5 pr-4 sm:pr-5 py-1.5 flex items-center animate-pulse">
+              <div class="size-8 sm:size-9 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
+              <div class="ml-2.5 sm:ml-3 h-3.5 sm:h-4 bg-slate-200 dark:bg-slate-800 rounded-full w-14"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- STATE 3: EMPTY STATE FALLBACK                                       -->
+        <!-- =================================================================== -->
+        <div id="state-empty" class="hidden w-full">
+          <div class="text-center py-16 px-4 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-[#0D1520]/60 max-w-md mx-auto">
+            <div class="size-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+                <path d="m10 13-2 2 2 2" />
+                <path d="m14 17 2-2-2-2" />
+              </svg>
+            </div>
+            <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">
+              No technical skills currently cataloged
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Proficiencies and frameworks will appear here once configured in the profile settings.
+            </p>
+          </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- STATE 4: ERROR STATE FALLBACK                                       -->
+        <!-- =================================================================== -->
+        <div id="state-error" class="hidden w-full">
+          <div class="text-center py-12 px-4 rounded-2xl border border-red-200 dark:border-red-900/40 bg-red-50/50 dark:bg-red-950/20 max-w-md mx-auto">
+            <div class="size-12 rounded-xl bg-red-100 dark:bg-red-900/40 flex items-center justify-center mx-auto mb-3 text-red-600 dark:text-red-400">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <p class="text-sm font-semibold text-red-800 dark:text-red-200">
+              Unable to load skills profile
+            </p>
+            <p class="text-xs text-red-600 dark:text-red-400 mt-1">
+              Please refresh the page or check back shortly.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Inter-Section Gap Indicator Badge -->
+    <div class="w-full flex justify-center -my-3.5 relative z-20 pointer-events-none">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/80 border border-teal-200 dark:border-teal-800 text-[11px] font-mono font-bold text-[#169B9B] dark:text-[#2DD4BF] shadow-xs">
+        <svg class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+        </svg>
+        Symmetric Half-Padding Gap: 96px Desktop (48px + 48px) | 80px Tablet | 64px Mobile
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- SUCCEEDING SECTION CONTEXT: About Section Top Half-Padding                -->
+    <!-- ========================================================================= -->
+    <div class="w-full bg-[#F8F9FA] dark:bg-[#090E17] border-t border-dashed border-slate-200 dark:border-slate-800/80 transition-colors">
+      <div id="guide-container-about" class="w-full max-w-[800px] mx-auto px-4 sm:px-6 pt-8 sm:pt-10 md:pt-12 pb-4 text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200/60 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs font-mono mb-2">
+          <span>▼ Succeeding Section: About Me</span>
+          <span>•</span>
+          <span class="text-[#169B9B] font-semibold">pt-8 sm:pt-10 md:pt-12 (48px desktop)</span>
+        </div>
+        <div class="h-10 rounded-lg bg-slate-200/60 dark:bg-slate-800/60 max-w-sm mx-auto flex items-center justify-center text-[10px] font-mono text-slate-500">
+          About Biography Container & Experience Timeline
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- DESIGN SYSTEM AUDIT & SPECS ACCORDION (Interactive Reference)             -->
+    <!-- ========================================================================= -->
+    <aside class="w-full max-w-[800px] mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          UI/UX Design Specification Reference Matrix
+        </h3>
+        <span class="text-xs font-mono text-[#169B9B] font-semibold">WCAG 2.1 AA Compliant</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+        <!-- Card 1 -->
+        <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0D1520]">
+          <span class="font-bold text-[#0D2137] dark:text-white block mb-1">Layout Geometry</span>
+          <p class="text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed">
+            Centered flex-wrap (<span class="font-mono text-[10px]">gap-2.5 sm:gap-3 justify-center</span>). Renders exactly 17 skills in 3 balanced rows on desktop.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0D1520]">
+          <span class="font-bold text-[#0D2137] dark:text-white block mb-1">Palette Harmony</span>
+          <p class="text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed">
+            All 8 pastel tokens utilized (<span class="font-mono text-[10px]">sky, mint, violet, teal, amber, coral, lavender, rose</span>). 0 adjacent clashes.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0D1520]">
+          <span class="font-bold text-[#0D2137] dark:text-white block mb-1">Tactile Interaction</span>
+          <p class="text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed">
+            Subtle -2px hover lift (<span class="font-mono text-[10px]">-translate-y-0.5</span>), soft shadow, and teal accent border highlight.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0D1520]">
+          <span class="font-bold text-[#0D2137] dark:text-white block mb-1">Spacing Cadence</span>
+          <p class="text-slate-500 dark:text-slate-400 text-[11px] leading-relaxed">
+            Symmetric half-padding <span class="font-mono text-[10px]">py-8 md:py-12</span> with 96px combined inter-section gap. CLS = 0.00.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Prototype Interactive Scripting -->
+  <script>
+    // State Switching
+    function switchState(state) {
+      document.getElementById('state-cloud').classList.add('hidden');
+      document.getElementById('state-skeleton').classList.add('hidden');
+      document.getElementById('state-empty').classList.add('hidden');
+      document.getElementById('state-error').classList.add('hidden');
+
+      const btnCloud = document.getElementById('btn-state-cloud');
+      const btnSkeleton = document.getElementById('btn-state-skeleton');
+      const btnEmpty = document.getElementById('btn-state-empty');
+      const btnError = document.getElementById('btn-state-error');
+
+      [btnCloud, btnSkeleton, btnEmpty, btnError].forEach(b => {
+        b.className = 'px-2.5 py-1 rounded-md font-semibold text-[11px] text-slate-500 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      const activeClass = 'px-2.5 py-1 rounded-md font-semibold text-[11px] bg-white dark:bg-[#0D1520] text-slate-800 dark:text-white shadow-2xs';
+
+      if (state === 'cloud') {
+        document.getElementById('state-cloud').classList.remove('hidden');
+        btnCloud.className = activeClass;
+      } else if (state === 'skeleton') {
+        document.getElementById('state-skeleton').classList.remove('hidden');
+        btnSkeleton.className = activeClass;
+      } else if (state === 'empty') {
+        document.getElementById('state-empty').classList.remove('hidden');
+        btnEmpty.className = activeClass;
+      } else if (state === 'error') {
+        document.getElementById('state-error').classList.remove('hidden');
+        btnError.className = activeClass;
+      }
+    }
+
+    // Theme Toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+      }
+    }
+
+    // Alignment Guide Toggle
+    let guidesVisible = false;
+    function toggleGuides() {
+      guidesVisible = !guidesVisible;
+      const containers = [
+        document.getElementById('guide-container-projects'),
+        document.getElementById('guide-container-skills'),
+        document.getElementById('guide-container-about')
+      ];
+      const indicators = document.getElementById('guide-indicators');
+
+      containers.forEach(c => {
+        if (guidesVisible) {
+          c.classList.add('container-guide');
+        } else {
+          c.classList.remove('container-guide');
+        }
+      });
+
+      if (guidesVisible) {
+        indicators.classList.remove('hidden');
+      } else {
+        indicators.classList.add('hidden');
+      }
+    }
+  </script>
+</body>
+</html>

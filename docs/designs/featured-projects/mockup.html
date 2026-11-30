@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Featured Projects (800px Container) - UI/UX Interactive Prototype</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            teal: {
+              400: '#2DD4BF',
+              500: '#14B8A6',
+              600: '#169B9B',
+              700: '#117E7E',
+              800: '#0D6767',
+            },
+            canvas: {
+              light: '#F8F9FA',
+              dark: '#090E17',
+            },
+            card: {
+              light: '#FFFFFF',
+              dark: '#0D1520',
+            },
+            brand: {
+              heading: '#0D2137',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Modal Animation */
+    .modal-backdrop {
+      transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-panel {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-hidden .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .modal-hidden .modal-panel {
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+      pointer-events: none;
+    }
+    .modal-visible .modal-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-visible .modal-panel {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Container Guideline Overlays (for inspection mode) */
+    .guideline-active {
+      outline: 2px dashed rgba(22, 155, 155, 0.5) !important;
+      outline-offset: -2px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] dark:bg-[#090E17] text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Top Prototype Control Bar (Strictly max-w-[800px] alignment demo) -->
+  <div class="sticky top-0 z-40 bg-white/90 dark:bg-[#0D1520]/90 border-b border-slate-200/80 dark:border-slate-800 backdrop-blur-md px-4 sm:px-6 py-2.5">
+    <div class="w-full max-w-[800px] mx-auto flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider text-[10px] bg-teal-50 dark:bg-teal-950/80 text-[#169B9B] dark:text-[#2DD4BF] border border-teal-200/60 dark:border-teal-800/60">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#169B9B] dark:bg-[#2DD4BF] animate-ping"></span>
+          800px Spec
+        </span>
+        <span class="font-medium text-slate-500 dark:text-slate-400 hidden sm:inline">
+          Header & Hero Alignment Parity
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Visual Guideline Toggle -->
+        <button id="toggleGuidesBtn" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold transition-all flex items-center gap-1 text-[11px]" title="Toggle 800px container boundary guide">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 18h16M9 6v12m6-12v12" />
+          </svg>
+          <span class="hidden md:inline">Guides</span>
+        </button>
+
+        <!-- Skeleton State Toggle -->
+        <button id="toggleSkeletonBtn" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold transition-all flex items-center gap-1 text-[11px]">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+          <span id="skeletonBtnText">Skeleton</span>
+        </button>
+
+        <!-- Empty State Toggle -->
+        <button id="toggleEmptyBtn" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 font-semibold transition-all flex items-center gap-1 text-[11px]">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+          </svg>
+          <span id="emptyBtnText">Empty</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" aria-label="Toggle theme" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all flex items-center gap-1 text-[11px]">
+          <svg id="sunIcon" class="w-3.5 h-3.5 hidden dark:block text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-3.5 h-3.5 block dark:hidden text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <span class="font-medium hidden sm:inline" id="themeModeText">Light</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simulated Sticky Header Boundary Visualizer (Shows 800px alignment) -->
+  <header class="w-full border-b border-slate-200/80 bg-[#F8F9FA]/85 px-4 sm:px-6 backdrop-blur-md transition-colors duration-200 dark:border-slate-800/80 dark:bg-[#0D1520]/85">
+    <div id="headerContainerGuide" class="mx-auto flex h-12 w-full max-w-[800px] items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-[#0D2137] dark:text-white text-sm">Abel Palero</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono">max-w-[800px]</span>
+      </div>
+      <nav class="flex items-center gap-4 text-xs font-medium">
+        <span class="text-[#169B9B] dark:text-[#2DD4BF] font-semibold">#projects</span>
+        <span>#skills</span>
+        <span>#about</span>
+        <span>#contact</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN FEATURED PROJECTS SECTION (Strictly max-w-[800px] container) -->
+  <section id="projects" class="scroll-mt-16 w-full py-14 sm:py-18 md:py-20 px-4 sm:px-6 bg-[#F8F9FA] dark:bg-[#090E17] transition-colors duration-200">
+    <div id="sectionContainerGuide" class="w-full max-w-[800px] mx-auto">
+      
+      <!-- Section Header (Global Centered Section Title Standard) -->
+      <div class="text-center mb-6 sm:mb-8">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#0D2137] dark:text-white tracking-tight leading-tight">
+          Featured Projects
+        </h2>
+      </div>
+
+      <!-- State 1: NORMAL PROJECTS GRID (3 Columns inside max-w-[800px]) -->
+      <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+
+        <!-- PROJECT CARD 1 -->
+        <article class="group flex flex-col rounded-2xl bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-teal-950/20 hover:border-[#169B9B]/50 dark:hover:border-teal-500/40 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
+          <!-- Media Header Frame (aspect-[16/10]) -->
+          <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800/80">
+            <!-- Graphical Mockup Graphic -->
+            <div class="w-full h-full p-3 sm:p-3.5 flex flex-col justify-between bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 text-white group-hover:scale-105 transition-transform duration-500 ease-out">
+              <!-- Mockup Browser Top Bar -->
+              <div class="flex items-center justify-between pb-1.5 border-b border-white/10">
+                <div class="flex items-center gap-1">
+                  <span class="size-1.5 rounded-full bg-rose-400"></span>
+                  <span class="size-1.5 rounded-full bg-amber-400"></span>
+                  <span class="size-1.5 rounded-full bg-emerald-400"></span>
+                </div>
+                <div class="px-1.5 py-0.5 rounded-full bg-black/40 text-[8px] font-mono text-teal-300 flex items-center gap-1">
+                  <span class="size-1 rounded-full bg-teal-400 animate-pulse"></span>
+                  omniflow.ai
+                </div>
+                <span class="text-[8px] font-semibold text-slate-400">v2.4</span>
+              </div>
+              <!-- Mockup DAG Visual -->
+              <div class="flex items-center justify-center py-1">
+                <div class="flex items-center gap-1.5 text-xs">
+                  <div class="px-1.5 py-1 rounded bg-teal-500/20 border border-teal-400/40 text-teal-200 font-mono text-[9px]">
+                    Router
+                  </div>
+                  <span class="text-teal-400 text-[10px]">→</span>
+                  <div class="px-1.5 py-1 rounded bg-blue-500/20 border border-blue-400/40 text-blue-200 font-mono text-[9px]">
+                    LLM Synthesis
+                  </div>
+                  <span class="text-teal-400 text-[10px]">→</span>
+                  <div class="px-1.5 py-1 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-mono text-[9px]">
+                    Commit
+                  </div>
+                </div>
+              </div>
+              <!-- Status Footer -->
+              <div class="flex items-center justify-between text-[9px] text-slate-400 font-mono">
+                <span>Latency: 172ms</span>
+                <span class="text-teal-400 font-semibold">99.5%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Body Content (Calibrated for 250px column) -->
+          <div class="p-4 sm:p-4.5 flex flex-col flex-1">
+            <h3 class="text-base sm:text-lg font-bold text-[#0D2137] dark:text-white tracking-tight group-hover:text-[#169B9B] dark:group-hover:text-[#2DD4BF] transition-colors duration-200">
+              OmniFlow AI
+            </h3>
+            
+            <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed mt-1.5 mb-3.5 line-clamp-2">
+              Autonomous platform orchestrating multi-LLM agents with real-time streaming workflows.
+            </p>
+
+            <!-- Tech Stack Badges (Max 4, Clean) -->
+            <div class="flex flex-wrap gap-1.5 mb-4" aria-label="Project Technologies">
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                Next.js 15
+              </span>
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                React 19
+              </span>
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                TypeScript
+              </span>
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                Tailwind CSS
+              </span>
+            </div>
+
+            <!-- Card Actions -->
+            <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+              <!-- Case Study Trigger Button -->
+              <button 
+                onclick="openCaseStudy(0)"
+                class="inline-flex items-center gap-1.5 h-8 sm:h-8.5 px-3 rounded-full border border-[#169B9B] dark:border-[#2DD4BF] text-[#169B9B] dark:text-[#2DD4BF] bg-transparent hover:bg-[#169B9B] dark:hover:bg-[#2DD4BF] hover:text-white dark:hover:text-[#0D1520] text-[11px] font-bold uppercase tracking-wider transition-all duration-200 shadow-2xs hover:shadow-[0_4px_14px_rgba(22,155,155,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#169B9B] active:scale-95"
+              >
+                <svg class="size-3 sm:size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Case Study
+              </button>
+
+              <!-- External Action Icon Links -->
+              <div class="flex items-center gap-1">
+                <a href="https://github.com/aopalero" target="_blank" rel="noopener noreferrer" title="View Source Code" class="p-1.5 sm:p-2 rounded-full text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  <svg class="size-3.5 sm:size-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" title="Live Preview" class="p-1.5 sm:p-2 rounded-full text-slate-500 hover:text-slate-900 dark:hover:white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  <svg class="size-3.5 sm:size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT CARD 2 -->
+        <article class="group flex flex-col rounded-2xl bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-teal-950/20 hover:border-[#169B9B]/50 dark:hover:border-teal-500/40 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
+          <!-- Media Header Frame (aspect-[16/10]) -->
+          <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800/80">
+            <!-- Graphical Mockup Graphic -->
+            <div class="w-full h-full p-3 sm:p-3.5 flex flex-col justify-between bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white group-hover:scale-105 transition-transform duration-500 ease-out">
+              <div class="flex items-center justify-between pb-1.5 border-b border-white/10">
+                <div class="flex items-center gap-1">
+                  <span class="size-1.5 rounded-full bg-rose-400"></span>
+                  <span class="size-1.5 rounded-full bg-amber-400"></span>
+                  <span class="size-1.5 rounded-full bg-emerald-400"></span>
+                </div>
+                <div class="px-1.5 py-0.5 rounded-full bg-black/40 text-[8px] font-mono text-indigo-300 flex items-center gap-1">
+                  <span class="size-1 rounded-full bg-indigo-400 animate-pulse"></span>
+                  telemetry.io
+                </div>
+                <span class="text-[8px] font-semibold text-slate-400">60 FPS</span>
+              </div>
+              <!-- Sparkline Chart Visual -->
+              <div class="space-y-1 py-1">
+                <div class="flex items-end justify-between gap-1 h-9 px-1">
+                  <div class="w-2 bg-indigo-500/40 rounded-t h-3"></div>
+                  <div class="w-2 bg-indigo-500/50 rounded-t h-5"></div>
+                  <div class="w-2 bg-teal-400/80 rounded-t h-8"></div>
+                  <div class="w-2 bg-indigo-500/60 rounded-t h-4"></div>
+                  <div class="w-2 bg-teal-400 rounded-t h-9"></div>
+                  <div class="w-2 bg-indigo-500/70 rounded-t h-6"></div>
+                  <div class="w-2 bg-teal-400/90 rounded-t h-8"></div>
+                  <div class="w-2 bg-indigo-500/50 rounded-t h-4"></div>
+                </div>
+              </div>
+              <!-- Telemetry Status Bar -->
+              <div class="flex items-center justify-between text-[9px] text-slate-400 font-mono">
+                <span>1.2M events/s</span>
+                <span class="text-emerald-400 font-semibold">&lt;100ms Agg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Body Content -->
+          <div class="p-4 sm:p-4.5 flex flex-col flex-1">
+            <h3 class="text-base sm:text-lg font-bold text-[#0D2137] dark:text-white tracking-tight group-hover:text-[#169B9B] dark:group-hover:text-[#2DD4BF] transition-colors duration-200">
+              NexusAnalytics
+            </h3>
+            
+            <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed mt-1.5 mb-3.5 line-clamp-2">
+              Real-time telemetry dashboard delivering sub-second queries and zero layout shifts.
+            </p>
+
+            <!-- Tech Stack Badges (Max 4, Clean) -->
+            <div class="flex flex-wrap gap-1.5 mb-4" aria-label="Project Technologies">
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                Next.js 15
+              </span>
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                TypeScript
+              </span>
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                Apache Kafka
+              </span>
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                ClickHouse
+              </span>
+            </div>
+
+            <!-- Card Actions -->
+            <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+              <!-- Case Study Trigger Button -->
+              <button 
+                onclick="openCaseStudy(1)"
+                class="inline-flex items-center gap-1.5 h-8 sm:h-8.5 px-3 rounded-full border border-[#169B9B] dark:border-[#2DD4BF] text-[#169B9B] dark:text-[#2DD4BF] bg-transparent hover:bg-[#169B9B] dark:hover:bg-[#2DD4BF] hover:text-white dark:hover:text-[#0D1520] text-[11px] font-bold uppercase tracking-wider transition-all duration-200 shadow-2xs hover:shadow-[0_4px_14px_rgba(22,155,155,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#169B9B] active:scale-95"
+              >
+                <svg class="size-3 sm:size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Case Study
+              </button>
+
+              <!-- External Action Icon Links -->
+              <div class="flex items-center gap-1">
+                <a href="https://github.com/aopalero" target="_blank" rel="noopener noreferrer" title="View Source Code" class="p-1.5 sm:p-2 rounded-full text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  <svg class="size-3.5 sm:size-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" title="Live Preview" class="p-1.5 sm:p-2 rounded-full text-slate-500 hover:text-slate-900 dark:hover:white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  <svg class="size-3.5 sm:size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT CARD 3 (Responsive span: sm:col-span-2 sm:max-w-xs sm:mx-auto md:col-span-1 md:max-w-none) -->
+        <article class="group flex flex-col rounded-2xl bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-teal-950/20 hover:border-[#169B9B]/50 dark:hover:border-teal-500/40 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden sm:col-span-2 sm:max-w-xs sm:mx-auto md:col-span-1 md:max-w-none w-full">
+          <!-- Media Header Frame (aspect-[16/10]) -->
+          <div class="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800/80">
+            <!-- Graphical Mockup Graphic -->
+            <div class="w-full h-full p-3 sm:p-3.5 flex flex-col justify-between bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white group-hover:scale-105 transition-transform duration-500 ease-out">
+              <div class="flex items-center justify-between pb-1.5 border-b border-white/10">
+                <div class="flex items-center gap-1">
+                  <span class="size-1.5 rounded-full bg-rose-400"></span>
+                  <span class="size-1.5 rounded-full bg-amber-400"></span>
+                  <span class="size-1.5 rounded-full bg-emerald-400"></span>
+                </div>
+                <div class="px-1.5 py-0.5 rounded-full bg-black/40 text-[8px] font-mono text-emerald-300 flex items-center gap-1">
+                  <span class="size-1 rounded-full bg-emerald-400 animate-pulse"></span>
+                  docuscribe.ai
+                </div>
+                <span class="text-[8px] font-semibold text-slate-400">SOC-2</span>
+              </div>
+              <!-- Split Document Analysis Mockup -->
+              <div class="grid grid-cols-2 gap-1.5 py-1 items-center">
+                <div class="p-1.5 rounded bg-black/30 border border-white/5 space-y-1">
+                  <div class="h-1 w-3/4 bg-slate-500/50 rounded"></div>
+                  <div class="h-1 w-full bg-slate-500/30 rounded"></div>
+                  <div class="h-1 w-4/5 bg-teal-400/70 rounded"></div>
+                </div>
+                <div class="p-1.5 rounded bg-teal-950/40 border border-teal-500/30 space-y-1">
+                  <div class="flex items-center justify-between text-[7px] text-teal-300 font-mono">
+                    <span>§ 14.2</span>
+                    <span class="text-emerald-400">Pass</span>
+                  </div>
+                  <div class="h-1 w-full bg-teal-400/40 rounded"></div>
+                </div>
+              </div>
+              <!-- Status Bar -->
+              <div class="flex items-center justify-between text-[9px] text-slate-400 font-mono">
+                <span>BM25 + Vectors</span>
+                <span class="text-teal-400 font-semibold">96.4%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Body Content -->
+          <div class="p-4 sm:p-4.5 flex flex-col flex-1">
+            <h3 class="text-base sm:text-lg font-bold text-[#0D2137] dark:text-white tracking-tight group-hover:text-[#169B9B] dark:group-hover:text-[#2DD4BF] transition-colors duration-200">
+              DocuScribe AI
+            </h3>
+            
+            <p class="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed mt-1.5 mb-3.5 line-clamp-2">
+              Multimodal document pipeline featuring hybrid neural search and citation verification.
+            </p>
+
+            <!-- Tech Stack Badges (Max 4, Clean) -->
+            <div class="flex flex-wrap gap-1.5 mb-4" aria-label="Project Technologies">
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                Python
+              </span>
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                FastAPI
+              </span>
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                LangChain
+              </span>
+              <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs hover:border-[#169B9B]/50 hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-all">
+                Qdrant
+              </span>
+            </div>
+
+            <!-- Card Actions -->
+            <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+              <!-- Case Study Trigger Button -->
+              <button 
+                onclick="openCaseStudy(2)"
+                class="inline-flex items-center gap-1.5 h-8 sm:h-8.5 px-3 rounded-full border border-[#169B9B] dark:border-[#2DD4BF] text-[#169B9B] dark:text-[#2DD4BF] bg-transparent hover:bg-[#169B9B] dark:hover:bg-[#2DD4BF] hover:text-white dark:hover:text-[#0D1520] text-[11px] font-bold uppercase tracking-wider transition-all duration-200 shadow-2xs hover:shadow-[0_4px_14px_rgba(22,155,155,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#169B9B] active:scale-95"
+              >
+                <svg class="size-3 sm:size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Case Study
+              </button>
+
+              <!-- External Action Icon Links -->
+              <div class="flex items-center gap-1">
+                <a href="https://github.com/aopalero" target="_blank" rel="noopener noreferrer" title="View Source Code" class="p-1.5 sm:p-2 rounded-full text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  <svg class="size-3.5 sm:size-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" title="Live Preview" class="p-1.5 sm:p-2 rounded-full text-slate-500 hover:text-slate-900 dark:hover:white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                  <svg class="size-3.5 sm:size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- State 2: SKELETON LOADING GRID (1:1 mirror of 800px grid) -->
+      <div id="skeletonGrid" class="hidden grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Skeleton Card 1 -->
+        <div class="flex flex-col rounded-2xl bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 overflow-hidden animate-pulse">
+          <div class="aspect-[16/10] bg-slate-200 dark:bg-slate-800 w-full"></div>
+          <div class="p-4 sm:p-4.5 space-y-3 flex-1 flex flex-col">
+            <div class="h-5 bg-slate-200 dark:bg-slate-800 rounded-md w-3/4"></div>
+            <div class="space-y-1.5">
+              <div class="h-3.5 bg-slate-200 dark:bg-slate-800 rounded w-full"></div>
+              <div class="h-3.5 bg-slate-200 dark:bg-slate-800 rounded w-4/5"></div>
+            </div>
+            <div class="flex gap-1.5 pt-1">
+              <div class="h-4.5 w-14 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="h-4.5 w-12 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="h-4.5 w-16 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="h-4.5 w-14 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+              <div class="h-8 w-24 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="flex gap-1.5">
+                <div class="size-7 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+                <div class="size-7 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skeleton Card 2 -->
+        <div class="flex flex-col rounded-2xl bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 overflow-hidden animate-pulse">
+          <div class="aspect-[16/10] bg-slate-200 dark:bg-slate-800 w-full"></div>
+          <div class="p-4 sm:p-4.5 space-y-3 flex-1 flex flex-col">
+            <div class="h-5 bg-slate-200 dark:bg-slate-800 rounded-md w-2/3"></div>
+            <div class="space-y-1.5">
+              <div class="h-3.5 bg-slate-200 dark:bg-slate-800 rounded w-full"></div>
+              <div class="h-3.5 bg-slate-200 dark:bg-slate-800 rounded w-4/5"></div>
+            </div>
+            <div class="flex gap-1.5 pt-1">
+              <div class="h-4.5 w-14 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="h-4.5 w-14 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="h-4.5 w-14 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="h-4.5 w-12 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+              <div class="h-8 w-24 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="flex gap-1.5">
+                <div class="size-7 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+                <div class="size-7 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skeleton Card 3 -->
+        <div class="flex flex-col rounded-2xl bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 overflow-hidden animate-pulse sm:col-span-2 sm:max-w-xs sm:mx-auto md:col-span-1 md:max-w-none w-full">
+          <div class="aspect-[16/10] bg-slate-200 dark:bg-slate-800 w-full"></div>
+          <div class="p-4 sm:p-4.5 space-y-3 flex-1 flex flex-col">
+            <div class="h-5 bg-slate-200 dark:bg-slate-800 rounded-md w-3/5"></div>
+            <div class="space-y-1.5">
+              <div class="h-3.5 bg-slate-200 dark:bg-slate-800 rounded w-full"></div>
+              <div class="h-3.5 bg-slate-200 dark:bg-slate-800 rounded w-4/5"></div>
+            </div>
+            <div class="flex gap-1.5 pt-1">
+              <div class="h-4.5 w-12 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="h-4.5 w-14 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="h-4.5 w-16 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="h-4.5 w-14 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+            </div>
+            <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+              <div class="h-8 w-24 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              <div class="flex gap-1.5">
+                <div class="size-7 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+                <div class="size-7 bg-slate-200 dark:bg-slate-800 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- State 3: EMPTY STATE FALLBACK (Inside 800px container) -->
+      <div id="emptyState" class="hidden text-center py-12 px-4 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-[#0D1520]/60 max-w-sm mx-auto">
+        <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+          <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-[#0D2137] dark:text-white mb-1">No Projects Available</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Case studies are currently being curated and will be published shortly.</p>
+        <a href="#contact" class="inline-flex items-center text-xs font-semibold text-[#169B9B] dark:text-[#2DD4BF] hover:underline">
+          Inquire via Contact &rarr;
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CASE STUDY INTERACTIVE MODAL DIALOG -->
+  <div id="caseStudyModal" class="modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <!-- Backdrop Overlay with blur -->
+    <div onclick="closeCaseStudy()" class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm"></div>
+
+    <!-- Modal Content Window -->
+    <div class="modal-panel relative w-full max-w-2xl max-h-[88vh] bg-white dark:bg-[#0D1520] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden z-10">
+      
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/40">
+        <div>
+          <span id="modalCategory" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-teal-50 dark:bg-teal-950/70 text-[#169B9B] dark:text-[#2DD4BF] border border-teal-200/60 dark:border-teal-800/60 mb-1.5">
+            Full-Stack & AI
+          </span>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-[#0D2137] dark:text-white tracking-tight">
+            OmniFlow AI
+          </h3>
+          <p id="modalTagline" class="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+            Intelligent Workflow Automation Platform
+          </p>
+        </div>
+
+        <!-- Close Button -->
+        <button onclick="closeCaseStudy()" aria-label="Close dialog" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#169B9B]">
+          <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        
+        <!-- Key Metrics Cards -->
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2.5">
+            Impact & Measurable Metrics
+          </h4>
+          <div id="modalMetrics" class="grid grid-cols-3 gap-2.5">
+            <!-- Dynamically populated metrics -->
+          </div>
+        </div>
+
+        <!-- Problem Statement -->
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">
+            The Challenge & Problem
+          </h4>
+          <p id="modalProblem" class="text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
+            Operations and engineering teams were losing 15+ hours each week manually context-switching between fragmented API services and disparate approval workflows.
+          </p>
+        </div>
+
+        <!-- Architecture & Solution -->
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">
+            Architecture Highlights & Solution
+          </h4>
+          <ul id="modalHighlights" class="space-y-1.5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-300">
+            <!-- Dynamically populated highlights -->
+          </ul>
+        </div>
+
+        <!-- Tech Stack -->
+        <div>
+          <h4 class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">
+            Full Technology Stack
+          </h4>
+          <div id="modalTechStack" class="flex flex-wrap gap-1.5">
+            <!-- Dynamically populated pills -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Action Footer -->
+      <div class="p-4 sm:p-5 bg-slate-50/80 dark:bg-slate-900/60 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <a id="modalLiveDemo" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#169B9B] hover:bg-[#117E7E] text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 shadow-[0_4px_14px_rgba(22,155,155,0.32)] hover:-translate-y-0.5 active:scale-95">
+            <span>Live Demo</span>
+            <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+
+          <a id="modalGitHub" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs uppercase tracking-wider hover:bg-slate-50 dark:hover:bg-slate-700 transition-all duration-200 active:scale-95">
+            <svg class="size-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+
+        <button onclick="closeCaseStudy()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 px-3 py-1.5 rounded-lg transition-colors">
+          Dismiss
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    // Project Data Model (Simulating Next.js Component Props)
+    const projectsData = [
+      {
+        id: "omniflow-ai",
+        title: "OmniFlow AI",
+        tagline: "Intelligent Workflow Automation Platform",
+        category: "Full-Stack & Generative AI",
+        metrics: [
+          { value: "73%", label: "Time Saved" },
+          { value: "<180ms", label: "Median Latency" },
+          { value: "99.5%", label: "Completion Rate" }
+        ],
+        problem: "Operations and dev teams were losing 15+ hours each week manually context-switching between fragmented API services, manual verification steps, and disconnected approval channels.",
+        highlights: [
+          "Engineered an event-driven DAG execution engine powered by asynchronous agent workers and deterministic checkpointing.",
+          "Implemented Next.js Server Actions with optimistic UI updates and Base UI primitives for instant visual feedback.",
+          "Integrated WebSockets and Redis pub/sub for real-time status broadcasting without server polling overhead."
+        ],
+        techStack: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "PostgreSQL", "FastAPI", "Redis"],
+        liveUrl: "https://omniflow-demo.app",
+        githubUrl: "https://github.com/aopalero/omniflow-ai"
+      },
+      {
+        id: "nexus-analytics",
+        title: "NexusAnalytics",
+        tagline: "High-Throughput Real-Time Dashboard",
+        category: "Data Systems & Cloud",
+        metrics: [
+          { value: "4.8x", label: "Faster Queries" },
+          { value: "60 FPS", label: "Canvas Rendering" },
+          { value: "99.8", label: "Lighthouse Score" }
+        ],
+        problem: "Legacy reporting portals suffered 4 to 8 second query freeze spikes during peak traffic bursts, degrading executive decision-making and operational response times.",
+        highlights: [
+          "Architected an incremental columnar aggregation cache with Apache Kafka and PostgreSQL partition tables.",
+          "WebGL-accelerated sparklines and micro-charts enabling stutter-free scrolling across 100k data points.",
+          "Strict zero-layout-shift (CLS) component architecture and edge caching via Next.js ISR."
+        ],
+        techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Apache Kafka", "WebGL"],
+        liveUrl: "https://nexus-analytics.app",
+        githubUrl: "https://github.com/aopalero/nexus-analytics"
+      },
+      {
+        id: "docuscribe-ai",
+        title: "DocuScribe AI",
+        tagline: "Multimodal Document Synthesis Engine",
+        category: "Document AI & ML",
+        metrics: [
+          { value: "88%", label: "Audit Acceleration" },
+          { value: "96.4%", label: "Extraction Precision" },
+          { value: "SOC-2", label: "Zero-Retention Safe" }
+        ],
+        problem: "Legal and compliance auditors spent 20+ hours per contract review manually verifying cross-clause references and extracting structured tables from nested PDFs.",
+        highlights: [
+          "Developed a hybrid BM25 + dense vector embedding retrieval pipeline with synchronized split-pane PDF rendering.",
+          "Engineered citation verification highlighting directly back to the original source coordinates on the document canvas.",
+          "Implemented asynchronous queue processing with Dockerized workers to prevent main-thread saturation."
+        ],
+        techStack: ["Next.js", "React", "Python", "LangChain", "Tailwind CSS", "Docker", "pgvector"],
+        liveUrl: "https://docuscribe-ai.app",
+        githubUrl: "https://github.com/aopalero/docuscribe-ai"
+      }
+    ];
+
+    // Theme Toggle Logic
+    const htmlElem = document.documentElement;
+    const themeBtn = document.getElementById('themeToggleBtn');
+    const themeModeText = document.getElementById('themeModeText');
+
+    themeBtn.addEventListener('click', () => {
+      if (htmlElem.classList.contains('dark')) {
+        htmlElem.classList.remove('dark');
+        htmlElem.classList.add('light');
+        themeModeText.textContent = 'Light';
+      } else {
+        htmlElem.classList.remove('light');
+        htmlElem.classList.add('dark');
+        themeModeText.textContent = 'Dark';
+      }
+    });
+
+    // Guide Boundary Overlay Toggle
+    const toggleGuidesBtn = document.getElementById('toggleGuidesBtn');
+    const headerGuide = document.getElementById('headerContainerGuide');
+    const sectionGuide = document.getElementById('sectionContainerGuide');
+    let guidesActive = false;
+
+    toggleGuidesBtn.addEventListener('click', () => {
+      guidesActive = !guidesActive;
+      if (guidesActive) {
+        headerGuide.classList.add('guideline-active');
+        sectionGuide.classList.add('guideline-active');
+        toggleGuidesBtn.classList.add('bg-teal-100', 'dark:bg-teal-900', 'border-teal-400');
+      } else {
+        headerGuide.classList.remove('guideline-active');
+        sectionGuide.classList.remove('guideline-active');
+        toggleGuidesBtn.classList.remove('bg-teal-100', 'dark:bg-teal-900', 'border-teal-400');
+      }
+    });
+
+    // Skeleton & Empty State Toggles
+    const toggleSkeletonBtn = document.getElementById('toggleSkeletonBtn');
+    const skeletonBtnText = document.getElementById('skeletonBtnText');
+    const toggleEmptyBtn = document.getElementById('toggleEmptyBtn');
+    const emptyBtnText = document.getElementById('emptyBtnText');
+    
+    const projectsGrid = document.getElementById('projectsGrid');
+    const skeletonGrid = document.getElementById('skeletonGrid');
+    const emptyState = document.getElementById('emptyState');
+
+    let isSkeleton = false;
+    let isEmpty = false;
+
+    function resetStates() {
+      projectsGrid.classList.remove('hidden');
+      skeletonGrid.classList.add('hidden');
+      skeletonGrid.classList.remove('grid');
+      emptyState.classList.add('hidden');
+      skeletonBtnText.textContent = 'Skeleton';
+      emptyBtnText.textContent = 'Empty';
+      isSkeleton = false;
+      isEmpty = false;
+    }
+
+    toggleSkeletonBtn.addEventListener('click', () => {
+      if (isSkeleton) {
+        resetStates();
+      } else {
+        resetStates();
+        isSkeleton = true;
+        projectsGrid.classList.add('hidden');
+        skeletonGrid.classList.remove('hidden');
+        skeletonGrid.classList.add('grid');
+        skeletonBtnText.textContent = 'Active Cards';
+      }
+    });
+
+    toggleEmptyBtn.addEventListener('click', () => {
+      if (isEmpty) {
+        resetStates();
+      } else {
+        resetStates();
+        isEmpty = true;
+        projectsGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        emptyBtnText.textContent = 'Active Cards';
+      }
+    });
+
+    // Modal Dialog Logic
+    const modal = document.getElementById('caseStudyModal');
+    let activeTriggerElement = null;
+
+    function openCaseStudy(index) {
+      const data = projectsData[index];
+      if (!data) return;
+
+      activeTriggerElement = document.activeElement;
+
+      // Populate text
+      document.getElementById('modalCategory').textContent = data.category;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalTagline').textContent = data.tagline;
+      document.getElementById('modalProblem').textContent = data.problem;
+      document.getElementById('modalLiveDemo').href = data.liveUrl;
+      document.getElementById('modalGitHub').href = data.githubUrl;
+
+      // Populate metrics
+      const metricsContainer = document.getElementById('modalMetrics');
+      metricsContainer.innerHTML = data.metrics.map(m => `
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-center">
+          <div class="text-lg sm:text-xl font-black text-[#169B9B] dark:text-[#2DD4BF]">${m.value}</div>
+          <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">${m.label}</div>
+        </div>
+      `).join('');
+
+      // Populate highlights
+      const highlightsContainer = document.getElementById('modalHighlights');
+      highlightsContainer.innerHTML = data.highlights.map(h => `
+        <li class="flex items-start gap-2">
+          <span class="size-1.5 rounded-full bg-[#169B9B] dark:bg-[#2DD4BF] mt-1.5 shrink-0"></span>
+          <span>${h}</span>
+        </li>
+      `).join('');
+
+      // Populate tech stack
+      const techContainer = document.getElementById('modalTechStack');
+      techContainer.innerHTML = data.techStack.map(t => `
+        <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900/80 px-2.5 py-0.5 text-[11px] font-medium text-slate-700 dark:text-slate-300 shadow-2xs">
+          ${t}
+        </span>
+      `).join('');
+
+      // Open modal
+      modal.classList.remove('modal-hidden');
+      modal.classList.add('modal-visible');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudy() {
+      modal.classList.remove('modal-visible');
+      modal.classList.add('modal-hidden');
+      document.body.style.overflow = '';
+      if (activeTriggerElement) {
+        activeTriggerElement.focus();
+      }
+    }
+
+    // Keyboard Accessibility (Escape to close)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('modal-visible')) {
+        closeCaseStudy();
+      }
+    });
+  </script>
+</body>
+</html>

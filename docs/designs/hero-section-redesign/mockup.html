@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero Section Redesign (Avatar Removal & Portrait Integration) - Interactive UI/UX Prototype</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            teal: {
+              400: '#2DD4BF',
+              500: '#14B8A6',
+              600: '#169B9B',
+              700: '#117E7E',
+              800: '#0D6767',
+            },
+            canvas: {
+              light: '#F8F9FA',
+              dark: '#090E17',
+            },
+            card: {
+              light: '#FFFFFF',
+              dark: '#0D1520',
+            },
+            brand: {
+              heading: '#0D2137',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Container Guideline overlay */
+    .show-guides .guide-container {
+      outline: 1.5px dashed rgba(22, 155, 155, 0.6);
+      outline-offset: -1px;
+    }
+    .show-guides .guide-col-left {
+      outline: 1px dashed rgba(59, 130, 246, 0.4);
+    }
+    .show-guides .guide-col-right {
+      outline: 1px dashed rgba(168, 85, 247, 0.4);
+    }
+    .show-guides .guide-padding {
+      background: rgba(22, 155, 155, 0.04);
+    }
+
+    /* Device frame simulation */
+    .preview-desktop {
+      max-width: 100%;
+    }
+    .preview-laptop {
+      max-width: 1024px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      border-radius: 16px;
+    }
+    .preview-tablet {
+      max-width: 768px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      border-radius: 20px;
+    }
+    .preview-mobile {
+      max-width: 390px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      border-radius: 36px;
+      border: 8px solid #1e293b;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen transition-colors duration-200">
+
+  <!-- ========================================================================= -->
+  <!-- TOP INTERACTIVE CONTROLS TOOLBAR                                          -->
+  <!-- ========================================================================= -->
+  <header class="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3 shadow-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+      
+      <!-- Left: Title & Spec Link -->
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center size-6 rounded-md bg-[#169B9B] text-white font-bold text-xs shadow-2xs">
+          AP
+        </span>
+        <div>
+          <h1 class="font-bold text-slate-900 dark:text-white text-sm tracking-tight">
+            Hero Redesign: Avatar Removal & Portrait Integration
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">
+            UI/UX Interactive Prototype &bull; Design-First Gate
+          </p>
+        </div>
+      </div>
+
+      <!-- Center: Device Viewport Switcher -->
+      <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-lg border border-slate-200/80 dark:border-slate-700/80">
+        <button onclick="setViewport('desktop')" id="btn-vp-desktop" class="px-2.5 py-1 rounded font-semibold text-slate-900 dark:text-white bg-white dark:bg-slate-700 shadow-2xs transition-all">
+          Desktop (1440px)
+        </button>
+        <button onclick="setViewport('laptop')" id="btn-vp-laptop" class="px-2.5 py-1 rounded font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+          Laptop (1024px)
+        </button>
+        <button onclick="setViewport('tablet')" id="btn-vp-tablet" class="px-2.5 py-1 rounded font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+          Tablet (768px)
+        </button>
+        <button onclick="setViewport('mobile')" id="btn-vp-mobile" class="px-2.5 py-1 rounded font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+          Mobile (390px)
+        </button>
+      </div>
+
+      <!-- Right: State, Ratio, Guides & Theme Toggles -->
+      <div class="flex items-center gap-2">
+        
+        <!-- State Selector -->
+        <select id="state-select" onchange="setState(this.value)" class="bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 font-medium text-xs focus:ring-1 focus:ring-[#169B9B] outline-none">
+          <option value="loaded">State: Loaded (7:5 Split)</option>
+          <option value="loaded-6-6">State: Loaded (6:6 Split)</option>
+          <option value="skeleton">State: Loading Skeleton (Zero CLS)</option>
+          <option value="fallback">State: Image Fallback Monogram</option>
+        </select>
+
+        <!-- Toggle Guides -->
+        <button onclick="toggleGuides()" id="btn-guides" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+          <span class="size-2 rounded-full bg-slate-400" id="guide-indicator"></span>
+          <span>Guides</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-text">Dark</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN SIMULATION CANVAS                                                    -->
+  <!-- ========================================================================= -->
+  <main class="py-6 px-2 sm:px-4 flex justify-center items-start">
+    <div id="simulation-wrapper" class="preview-desktop w-full transition-all duration-300 overflow-hidden bg-[#F8F9FA] dark:bg-[#090E17]">
+      
+      <!-- FIXED STICKY NAVIGATION HEADER SIMULATION (56px) -->
+      <nav class="sticky top-0 z-40 w-full h-14 bg-[#F8F9FA]/80 dark:bg-[#090E17]/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 px-4 sm:px-6 transition-colors duration-200">
+        <div class="w-full max-w-[800px] h-full mx-auto flex items-center justify-between guide-container">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm tracking-tight text-[#0D2137] dark:text-white">AP</span>
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">/ Abel Palero</span>
+          </div>
+          <div class="flex items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <a href="#hero" class="hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-colors">Home</a>
+            <a href="#projects" class="hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-colors">Projects</a>
+            <a href="#skills" class="hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-colors">Skills</a>
+            <a href="#about" class="hover:text-[#169B9B] dark:hover:text-[#2DD4BF] transition-colors">About</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- ===================================================================== -->
+      <!-- REDESIGNED HERO SECTION                                               -->
+      <!-- ===================================================================== -->
+      <section
+        id="hero"
+        class="w-full pt-10 sm:pt-12 md:pt-14 pb-8 sm:pb-10 md:pb-12 px-4 sm:px-6 bg-[#F8F9FA] dark:bg-[#090E17] transition-colors duration-200 guide-padding"
+        aria-label="Profile Hero Section"
+      >
+        <div class="w-full max-w-[800px] mx-auto guide-container">
+          
+          <!-- ================================================================= -->
+          <!-- STATE 1: LOADED HERO (7:5 or 6:6 SPLIT)                           -->
+          <!-- ================================================================= -->
+          <div id="state-loaded" class="block">
+            <!-- Two-Column Editorial Grid (Avatar Eliminated!) -->
+            <div id="hero-grid" class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+              
+              <!-- Left Column: Intro Copy, Tech Stack & Action CTAs -->
+              <div id="col-intro" class="order-1 md:order-1 md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left guide-col-left">
+                <!-- Name Headline -->
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0D2137] dark:text-white tracking-tight leading-tight mb-2 transition-colors duration-200">
+                  Abel Palero
+                </h1>
+
+                <!-- Role Subtitle -->
+                <p class="text-sm sm:text-base font-semibold text-slate-500 dark:text-slate-400 mb-3.5 transition-colors duration-200">
+                  Full-Stack Web Developer
+                </p>
+
+                <!-- Value Proposition Bio -->
+                <p class="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 max-w-md mb-5 transition-colors duration-200">
+                  I build fast, user-friendly web applications using modern technologies and AI tools, creating solutions that solve real problems and help businesses grow.
+                </p>
+
+                <!-- Core Tech Stack Pills -->
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 sm:gap-2 mb-6" aria-label="Core Tech Stack">
+                  <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 bg-slate-100/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#169B9B]/50 hover:bg-white hover:text-[#169B9B] hover:shadow-xs dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-teal-500/50 dark:hover:bg-slate-800 dark:hover:text-[#2DD4BF] select-none cursor-default">
+                    React
+                  </span>
+                  <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 bg-slate-100/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#169B9B]/50 hover:bg-white hover:text-[#169B9B] hover:shadow-xs dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-teal-500/50 dark:hover:bg-slate-800 dark:hover:text-[#2DD4BF] select-none cursor-default">
+                    Next.js
+                  </span>
+                  <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 bg-slate-100/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#169B9B]/50 hover:bg-white hover:text-[#169B9B] hover:shadow-xs dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-teal-500/50 dark:hover:bg-slate-800 dark:hover:text-[#2DD4BF] select-none cursor-default">
+                    TypeScript
+                  </span>
+                  <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 bg-slate-100/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#169B9B]/50 hover:bg-white hover:text-[#169B9B] hover:shadow-xs dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-teal-500/50 dark:hover:bg-slate-800 dark:hover:text-[#2DD4BF] select-none cursor-default">
+                    PostgreSQL
+                  </span>
+                </div>
+
+                <!-- Call to Action Buttons -->
+                <div class="flex flex-wrap sm:flex-nowrap items-center justify-center md:justify-start gap-3 w-full sm:w-auto">
+                  <a
+                    href="#projects"
+                    class="inline-flex w-full sm:w-auto h-10 sm:h-10.5 items-center justify-center rounded-full px-5 sm:px-6 border-2 border-transparent bg-[#169B9B] hover:bg-[#117E7E] active:bg-[#0D6767] active:scale-[0.98] text-white font-bold tracking-wider text-xs uppercase whitespace-nowrap shadow-[0_4px_14px_0_rgba(22,155,155,0.32)] hover:shadow-[0_6px_18px_0_rgba(22,155,155,0.42)] hover:-translate-y-0.5 transition-all duration-300 ease-in-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#169B9B] select-none text-center transform-gpu"
+                  >
+                    VIEW PROJECTS
+                  </a>
+                  <a
+                    href="/resume.pdf"
+                    target="_blank"
+                    class="inline-flex w-full sm:w-auto h-10 sm:h-10.5 items-center justify-center rounded-full px-5 sm:px-6 border-2 border-[#169B9B] dark:border-[#2DD4BF] text-[#169B9B] dark:text-[#2DD4BF] bg-[#169B9B]/0 hover:bg-[#169B9B] dark:hover:bg-[#2DD4BF] hover:text-white dark:hover:text-[#0D1520] hover:border-[#169B9B] dark:hover:border-[#2DD4BF] hover:shadow-[0_6px_18px_0_rgba(22,155,155,0.42)] hover:-translate-y-0.5 active:bg-[#0D6767] active:border-[#0D6767] active:scale-[0.98] font-bold tracking-wider text-xs uppercase whitespace-nowrap transition-all duration-300 ease-in-out shadow-[0_4px_14px_0_rgba(22,155,155,0)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#169B9B] dark:focus-visible:ring-[#2DD4BF] select-none text-center transform-gpu"
+                  >
+                    MY RESUME
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right Column: Personal Portrait (Cutout PNG, Bottom-Anchored, Sharp Bounds) -->
+              <div id="col-portrait" class="order-2 md:order-2 md:col-span-5 w-full flex flex-col justify-end items-center md:items-end guide-col-right">
+                <div class="relative w-full h-[320px] sm:h-[350px] md:h-[380px] max-w-[280px] sm:max-w-[320px] md:max-w-none overflow-hidden bg-transparent group flex flex-col justify-end items-center md:items-end">
+                  <!-- Abel Palero Portrait Cutout Image -->
+                  <img
+                    id="hero-portrait-img"
+                    src="/images/about-portrait.png"
+                    alt="Abel Palero - Full-Stack Web Developer"
+                    class="w-full h-full object-contain object-bottom transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                    onerror="handleImageFallback(this)"
+                  />
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ================================================================= -->
+          <!-- STATE 2: LOADING SKELETON (ZERO CLS MATCHING)                     -->
+          <!-- ================================================================= -->
+          <div id="state-skeleton" class="hidden">
+            <!-- No Top Avatar Skeleton! -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+              
+              <!-- Left Column Skeleton (7 Cols) -->
+              <div class="md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left">
+                <!-- Headline bar -->
+                <div class="h-9 sm:h-10 md:h-12 w-56 sm:w-64 bg-slate-200 dark:bg-slate-800 rounded-md animate-pulse mb-2"></div>
+                <!-- Role subtitle bar -->
+                <div class="h-5 w-36 bg-slate-100 dark:bg-slate-800/60 rounded-md animate-pulse mb-3.5"></div>
+                <!-- Bio copy lines -->
+                <div class="space-y-2.5 w-full max-w-md mb-5">
+                  <div class="h-3.5 w-full bg-slate-100 dark:bg-slate-800/60 rounded animate-pulse"></div>
+                  <div class="h-3.5 w-[92%] bg-slate-100 dark:bg-slate-800/60 rounded animate-pulse"></div>
+                  <div class="h-3.5 w-[76%] bg-slate-100 dark:bg-slate-800/60 rounded animate-pulse"></div>
+                </div>
+                <!-- Tech stack pills skeleton -->
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 sm:gap-2 mb-6 w-full max-w-sm">
+                  <div class="h-6 w-16 rounded-full bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+                  <div class="h-6 w-20 rounded-full bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+                  <div class="h-6 w-24 rounded-full bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+                  <div class="h-6 w-24 rounded-full bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+                </div>
+                <!-- CTA action buttons skeleton -->
+                <div class="flex flex-wrap sm:flex-nowrap items-center justify-center md:justify-start gap-3 w-full sm:w-auto">
+                  <div class="h-10 sm:h-10.5 w-36 rounded-full bg-teal-100/70 dark:bg-teal-950/60 animate-pulse"></div>
+                  <div class="h-10 sm:h-10.5 w-28 rounded-full bg-slate-200 dark:bg-slate-800 animate-pulse"></div>
+                </div>
+              </div>
+
+              <!-- Right Column Skeleton (5 Cols) -->
+              <div class="md:col-span-5 w-full flex flex-col justify-end items-center md:items-end">
+                <div class="w-full h-[320px] sm:h-[350px] md:h-[380px] max-w-[280px] sm:max-w-[320px] md:max-w-none flex items-end justify-center md:justify-end">
+                  <div class="w-[240px] sm:w-[270px] md:w-[290px] h-[300px] sm:h-[330px] md:h-[360px] rounded-t-3xl bg-slate-200/80 dark:bg-slate-800/80 animate-pulse"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ================================================================= -->
+          <!-- STATE 3: IMAGE FALLBACK MONOGRAM (ERROR STATE)                    -->
+          <!-- ================================================================= -->
+          <div id="state-fallback" class="hidden">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+              
+              <!-- Left Column: Same Copy -->
+              <div class="order-1 md:order-1 md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#0D2137] dark:text-white tracking-tight leading-tight mb-2">
+                  Abel Palero
+                </h1>
+                <p class="text-sm sm:text-base font-semibold text-slate-500 dark:text-slate-400 mb-3.5">
+                  Full-Stack Web Developer
+                </p>
+                <p class="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 max-w-md mb-5">
+                  I build fast, user-friendly web applications using modern technologies and AI tools, creating solutions that solve real problems and help businesses grow.
+                </p>
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-1.5 sm:gap-2 mb-6">
+                  <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 bg-slate-100/90 px-3 py-1 text-xs font-semibold text-slate-700">React</span>
+                  <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 bg-slate-100/90 px-3 py-1 text-xs font-semibold text-slate-700">Next.js</span>
+                  <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 bg-slate-100/90 px-3 py-1 text-xs font-semibold text-slate-700">TypeScript</span>
+                  <span class="inline-flex items-center justify-center rounded-full border border-slate-200/90 bg-slate-100/90 px-3 py-1 text-xs font-semibold text-slate-700">PostgreSQL</span>
+                </div>
+                <div class="flex flex-wrap sm:flex-nowrap items-center justify-center md:justify-start gap-3 w-full sm:w-auto">
+                  <a href="#projects" class="inline-flex w-full sm:w-auto h-10 sm:h-10.5 items-center justify-center rounded-full px-5 sm:px-6 bg-[#169B9B] text-white font-bold tracking-wider text-xs uppercase shadow-md">VIEW PROJECTS</a>
+                  <a href="/resume.pdf" class="inline-flex w-full sm:w-auto h-10 sm:h-10.5 items-center justify-center rounded-full px-5 sm:px-6 border-2 border-[#169B9B] dark:border-[#2DD4BF] text-[#169B9B] dark:text-[#2DD4BF] font-bold tracking-wider text-xs uppercase">MY RESUME</a>
+                </div>
+              </div>
+
+              <!-- Right Column: Monogram Fallback Badge -->
+              <div class="order-2 md:order-2 md:col-span-5 w-full flex flex-col justify-end items-center md:items-end">
+                <div class="w-full h-[320px] sm:h-[350px] md:h-[380px] max-w-[280px] sm:max-w-[320px] md:max-w-none flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200/70 dark:from-[#121B29] dark:via-[#0E1724] dark:to-[#0D1520] rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-xs">
+                  <div class="size-16 sm:size-20 rounded-2xl bg-white dark:bg-[#152032] border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center shadow-xs mb-3 ring-2 ring-[#169B9B]/20 dark:ring-[#2DD4BF]/20">
+                    <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                      AP
+                    </span>
+                  </div>
+                  <span class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white tracking-tight">
+                    Abel Palero
+                  </span>
+                  <span class="text-[11px] text-[#169B9B] dark:text-[#2DD4BF] font-medium mt-0.5">
+                    Full-Stack Web Developer
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- INTER-SECTION CADENCE BADGE: HERO TO PROJECTS                         -->
+      <!-- ===================================================================== -->
+      <div class="relative w-full max-w-[800px] mx-auto pointer-events-none">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#169B9B]/10 text-[#169B9B] dark:bg-[#2DD4BF]/10 dark:text-[#2DD4BF] border border-[#169B9B]/20 dark:border-[#2DD4BF]/20 shadow-xs">
+            Cadence: 48px (Hero pb) + 48px (Projects pt) = 96px Desktop Gap
+          </span>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- SUBSEQUENT SECTION 1: FEATURED PROJECTS (CONTEXT)                     -->
+      <!-- ===================================================================== -->
+      <section id="projects" class="scroll-mt-16 w-full py-8 sm:py-10 md:py-12 px-4 sm:px-6 bg-[#F8F9FA] dark:bg-[#090E17] transition-colors duration-200 border-t border-slate-200/50 dark:border-slate-800/50 opacity-80">
+        <div class="w-full max-w-[800px] mx-auto guide-container">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#0D2137] dark:text-white tracking-tight leading-tight">
+              Featured Projects
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Downstream portfolio section demonstrating natural flow cadence
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div class="bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 shadow-2xs">
+              <div class="h-24 bg-slate-100 dark:bg-slate-900 rounded-lg mb-3 flex items-center justify-center text-xs text-slate-400">Project Alpha</div>
+              <p class="font-bold text-xs text-slate-900 dark:text-white">AI-Powered App</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Next.js &bull; AI SDK</p>
+            </div>
+            <div class="bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 shadow-2xs">
+              <div class="h-24 bg-slate-100 dark:bg-slate-900 rounded-lg mb-3 flex items-center justify-center text-xs text-slate-400">Project Beta</div>
+              <p class="font-bold text-xs text-slate-900 dark:text-white">E-Commerce System</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">TypeScript &bull; PostgreSQL</p>
+            </div>
+            <div class="bg-white dark:bg-[#0D1520] border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-4 shadow-2xs">
+              <div class="h-24 bg-slate-100 dark:bg-slate-900 rounded-lg mb-3 flex items-center justify-center text-xs text-slate-400">Project Gamma</div>
+              <p class="font-bold text-xs text-slate-900 dark:text-white">Analytics Dashboard</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">React &bull; Tailwind CSS</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SUBSEQUENT SECTION 2: ABOUT ME (SIDE-BY-SIDE VISUAL VERIFICATION)     -->
+      <!-- ===================================================================== -->
+      <section id="about" class="scroll-mt-16 w-full py-8 sm:py-10 md:py-12 px-4 sm:px-6 bg-[#F8F9FA] dark:bg-[#090E17] transition-colors duration-200 border-t border-slate-200/50 dark:border-slate-800/50">
+        <div class="w-full max-w-[800px] mx-auto guide-container">
+          <div class="text-center mb-6 sm:mb-8">
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#0D2137] dark:text-white tracking-tight leading-tight">
+              About Me (Visual Parity Benchmark)
+            </h2>
+            <p class="text-xs text-[#169B9B] dark:text-[#2DD4BF] font-semibold mt-1">
+              ★ Visual Reference: Verify Hero Portrait matches this About Me portrait presentation exactly
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+            <!-- Dedicated Portrait Photo Column (Left on sm+, 6 cols) -->
+            <div class="order-1 sm:order-1 sm:col-span-6 w-full flex flex-col justify-end">
+              <div class="relative w-full h-full min-h-[320px] sm:min-h-[350px] overflow-hidden bg-transparent group flex flex-col justify-end">
+                <img
+                  src="/images/about-portrait.png"
+                  alt="Abel Palero - About Me Reference"
+                  class="w-full h-full object-contain object-bottom transition-transform duration-300 group-hover:scale-[1.02]"
+                  onerror="handleImageFallback(this)"
+                />
+              </div>
+            </div>
+
+            <!-- Narrative Prose Column (Right on sm+, 6 cols) -->
+            <div class="order-2 sm:order-2 sm:col-span-6 flex flex-col justify-center space-y-4 sm:space-y-5">
+              <p class="text-sm sm:text-base leading-relaxed font-normal text-slate-900 dark:text-white">
+                I'm a Full-Stack Web Developer who enjoys turning ideas and manual processes into simple, reliable web applications.
+              </p>
+              <p class="text-sm sm:text-base leading-relaxed font-normal text-slate-900 dark:text-white">
+                I use modern technologies and AI-powered tools to build user-friendly solutions that solve real problems. My goal is to keep learning, grow as a developer, and create meaningful products that make a difference.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT CONTROLLERS                                                    -->
+  <!-- ========================================================================= -->
+  <script>
+    // Safe image fallback resolver (supports file:// and http://)
+    function handleImageFallback(img) {
+      if (img.src.includes('public/images')) {
+        img.src = '/images/about-portrait.png';
+      } else if (!img.dataset.failedOnce) {
+        img.dataset.failedOnce = "true";
+        img.src = '../../public/images/about-portrait.png';
+      } else {
+        console.warn('Image failed to load; please verify public/images/about-portrait.png exists');
+      }
+    }
+
+    // Toggle Theme
+    function toggleTheme() {
+      const html = document.documentElement;
+      const themeIcon = document.getElementById('theme-icon');
+      const themeText = document.getElementById('theme-text');
+      
+      if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'Dark';
+      } else {
+        html.classList.add('dark');
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'Light';
+      }
+    }
+
+    // Set Viewport Simulation
+    function setViewport(size) {
+      const wrapper = document.getElementById('simulation-wrapper');
+      const buttons = ['desktop', 'laptop', 'tablet', 'mobile'];
+      
+      buttons.forEach(b => {
+        const btn = document.getElementById(`btn-vp-${b}`);
+        if (b === size) {
+          btn.className = "px-2.5 py-1 rounded font-semibold text-slate-900 dark:text-white bg-white dark:bg-slate-700 shadow-2xs transition-all";
+        } else {
+          btn.className = "px-2.5 py-1 rounded font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all";
+        }
+      });
+
+      wrapper.className = `preview-${size} w-full transition-all duration-300 overflow-hidden bg-[#F8F9FA] dark:bg-[#090E17]`;
+    }
+
+    // Set State (Loaded, Loaded-6-6, Skeleton, Fallback)
+    function setState(state) {
+      const loaded = document.getElementById('state-loaded');
+      const skeleton = document.getElementById('state-skeleton');
+      const fallback = document.getElementById('state-fallback');
+      const colIntro = document.getElementById('col-intro');
+      const colPortrait = document.getElementById('col-portrait');
+
+      loaded.classList.add('hidden');
+      skeleton.classList.add('hidden');
+      fallback.classList.add('hidden');
+
+      if (state === 'loaded') {
+        loaded.classList.remove('hidden');
+        // 7:5 ratio
+        colIntro.className = "order-1 md:order-1 md:col-span-7 flex flex-col items-center md:items-start text-center md:text-left guide-col-left";
+        colPortrait.className = "order-2 md:order-2 md:col-span-5 w-full flex flex-col justify-end items-center md:items-end guide-col-right";
+      } else if (state === 'loaded-6-6') {
+        loaded.classList.remove('hidden');
+        // 6:6 ratio
+        colIntro.className = "order-1 md:order-1 md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left guide-col-left";
+        colPortrait.className = "order-2 md:order-2 md:col-span-6 w-full flex flex-col justify-end items-center md:items-end guide-col-right";
+      } else if (state === 'skeleton') {
+        skeleton.classList.remove('hidden');
+      } else if (state === 'fallback') {
+        fallback.classList.remove('hidden');
+      }
+    }
+
+    // Toggle Container & Column Guides
+    let guidesActive = false;
+    function toggleGuides() {
+      guidesActive = !guidesActive;
+      const body = document.body;
+      const indicator = document.getElementById('guide-indicator');
+      
+      if (guidesActive) {
+        body.classList.add('show-guides');
+        indicator.classList.remove('bg-slate-400');
+        indicator.classList.add('bg-[#169B9B]');
+      } else {
+        body.classList.remove('show-guides');
+        indicator.classList.remove('bg-[#169B9B]');
+        indicator.classList.add('bg-slate-400');
+      }
+    }
+  </script>
+
+</body>
+</html>
